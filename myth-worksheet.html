@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>あなたの物語をつくるワークシート｜英雄の旅と八つのアーキタイプ</title>
+<meta name="description" content="キャンベル『神話の力』の英雄の旅と八つのアーキタイプの問いに答えていくワークシート。答え終えると、ふだん使っているAIに渡す依頼文ができあがり、AIがあなたを神話と物語の誰かにたとえ、あなたの答えを根拠に、あなたを映す「鏡」になってくれます。自己認識との食い違いと、次のひと月の助言がもらえます。">
+<style>
+  :root {
+    --bg: #111a2e;
+    --bg-deep: #0c1221;
+    --panel: rgba(255, 255, 255, 0.035);
+    --line: rgba(201, 169, 106, 0.35);
+    --gold: #c9a96a;
+    --gold-soft: #e7d3a4;
+    --star: #f6e7b0;
+    --ink: #f3ede0;
+    --ink-dim: #b9b3a6;
+    --ink-faint: #8b8676;
+    --serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%) fixed;
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.9;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 96px; }
+
+  /* ---------- hero ---------- */
+  header.hero { text-align: center; padding: 72px 0 40px; }
+  .hero .over { color: var(--gold-soft); letter-spacing: 0.12em; font-size: 15px; margin: 0; }
+  .hero h1 { font-weight: 400; font-size: clamp(28px, 6vw, 42px); line-height: 1.45; margin: 18px 0 12px; letter-spacing: 0.04em; }
+  .hero .rule { width: 72px; height: 1px; background: var(--gold); margin: 26px auto; }
+  .hero .lead { font-size: 18px; color: var(--ink); margin: 0; }
+
+  .overview { margin: 0 0 48px; }
+  .overview h2 { font-weight: 400; font-size: 24px; letter-spacing: 0.04em; margin: 0 0 16px; }
+  .overview h3 { font-weight: 400; font-size: 18px; color: var(--gold-soft); letter-spacing: 0.04em; margin: 32px 0 10px; }
+  .overview p { margin: 0 0 1.2em; }
+  .points { margin: 0 0 1.4em; border-left: 2px solid var(--gold); padding: 2px 0 2px 18px; }
+  .points dt { color: var(--gold-soft); margin-top: 12px; }
+  .points dt:first-child { margin-top: 0; }
+  .points dd { margin: 2px 0 0; color: var(--ink-dim); font-size: 15.5px; line-height: 1.8; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.65; margin: 0 0 10px; }
+  .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid rgba(201, 169, 106, 0.22); }
+  .tbl thead th { font-weight: 400; font-size: 13px; color: var(--ink-faint); font-family: var(--sans); letter-spacing: 0.06em; border-bottom-color: var(--gold); }
+  .tbl td:first-child { white-space: nowrap; color: var(--ink); width: 13em; }
+  .tbl td:last-child { color: var(--ink-dim); }
+  .tbl .act-row th { font-weight: 400; color: var(--gold); font-size: 13.5px; letter-spacing: 0.12em; padding-top: 18px; border-bottom: none; }
+  .tbl-note { font-size: 15px; color: var(--ink-dim); }
+  .story-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+  .story-tabs button { font-family: var(--sans); font-size: 13.5px; padding: 5px 14px; border-color: rgba(201, 169, 106, 0.5); color: var(--ink-dim); }
+  .story-tabs button[aria-pressed="true"] { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+  .story-src { font-family: var(--sans); font-size: 13px; color: var(--ink-faint); margin: 0 0 4px !important; }
+  .story h3:first-of-type { margin-top: 8px; }
+  .main-tabs { display: flex; justify-content: center; gap: 8px; margin: 0 0 40px; border-bottom: 1px solid var(--line); }
+  .main-tabs button { font-family: var(--sans); font-size: 15px; letter-spacing: 0.06em; padding: 10px 20px; margin-bottom: -1px; border: 1px solid transparent; border-radius: 10px 10px 0 0; background: none; color: var(--ink-dim); cursor: pointer; }
+  .main-tabs button[aria-selected="true"] { color: var(--gold-soft); border-color: var(--line); border-bottom-color: var(--bg); background: var(--bg); }
+  .main-tabs button:hover { color: var(--ink); }
+  .guide-link { font-family: var(--sans); font-size: 13.5px; color: var(--ink-dim); margin: 10px 0 0; }
+  .linkish { font: inherit; color: var(--gold-soft); background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .guide-back { text-align: center; margin: 8px 0 48px; }
+  .intro p { margin: 0 0 1.2em; }
+  .intro blockquote {
+    margin: 0 0 1.4em; padding: 4px 0 4px 18px; border-left: 2px solid var(--gold);
+    color: var(--gold-soft); font-size: 19px;
+  }
+  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0 18px; }
+  .how div { border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; background: var(--panel); }
+  .how b { display: block; color: var(--gold-soft); font-weight: 400; font-size: 15px; letter-spacing: 0.08em; }
+  .how span { font-size: 14.5px; color: var(--ink-dim); line-height: 1.7; display: block; margin-top: 4px; }
+  .privacy { font-family: var(--sans); font-size: 13.5px; color: var(--ink-dim); line-height: 1.8; border-top: 1px solid var(--line); padding-top: 14px; }
+  .privacy .saved { color: var(--gold-soft); }
+
+  /* ---------- progress ---------- */
+  .progress {
+    position: sticky; top: 0; z-index: 5; background: rgba(12, 18, 33, 0.92);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line); margin: 36px -20px 0; padding: 10px 20px;
+    display: flex; gap: 6px; align-items: center; font-family: var(--sans); font-size: 12.5px; color: var(--ink-dim);
+    overflow-x: auto; white-space: nowrap;
+  }
+  .progress a { color: var(--ink-dim); text-decoration: none; border: 1px solid transparent; border-radius: 999px; padding: 2px 9px; }
+  .progress a.done { color: var(--bg-deep); background: var(--gold); }
+  .progress a:hover { border-color: var(--gold); }
+  .progress .count { margin-left: auto; padding-left: 10px; color: var(--gold-soft); }
+
+  /* ---------- sections ---------- */
+  section.step { padding-top: 56px; scroll-margin-top: 48px; }
+  .step h2 { font-weight: 400; font-size: 24px; margin: 0 0 6px; letter-spacing: 0.04em; display: flex; align-items: baseline; gap: 14px; }
+  .step h2 .num { color: var(--gold); font-size: 15px; letter-spacing: 0.1em; min-width: 2.6em; }
+  .step .desc { color: var(--ink-dim); margin: 0 0 18px; font-size: 16px; }
+
+  input[type=text], textarea, select {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(201, 169, 106, 0.28); border-radius: 8px;
+    padding: 10px 12px; line-height: 1.7;
+  }
+  textarea { min-height: 76px; resize: vertical; overflow: hidden; }
+  input::placeholder, textarea::placeholder { color: #6f6a5e; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201, 169, 106, 0.18); }
+  select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%); background-position: calc(100% - 18px) 52%, calc(100% - 12px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+
+  /* ---------- question cards ---------- */
+  .q { border: 1px solid rgba(201, 169, 106, 0.25); border-radius: 12px; padding: 16px 16px 14px; margin: 0 0 14px; background: var(--panel); }
+  .q .qn { font-family: var(--sans); font-size: 12.5px; letter-spacing: 0.08em; color: var(--gold); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .q .qn .tag { border: 1px solid var(--star); color: var(--star); border-radius: 999px; padding: 0 8px; font-size: 11.5px; letter-spacing: 0.04em; }
+  .q .qn .ok { margin-left: auto; color: var(--ink-faint); }
+  .q.done .qn .ok::before { content: "✓ 答えた"; }
+  .q .qt { font-size: 19px; line-height: 1.8; margin: 6px 0 4px; }
+  .q .qh { font-size: 14px; color: var(--ink-dim); margin: 0 0 10px; line-height: 1.7; }
+  .q .sub { display: block; font-size: 13.5px; color: var(--gold-soft); margin: 10px 0 4px; }
+  .q .qx { font-size: 14.5px; line-height: 1.75; color: var(--ink-dim); margin: 0 0 10px; padding: 2px 0 2px 12px; border-left: 2px dotted rgba(201, 169, 106, 0.55); }
+  .q .qx span { font-family: var(--sans); font-size: 12px; color: var(--gold); letter-spacing: 0.06em; margin-right: 8px; }
+  .persona { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-family: var(--sans); font-size: 12.5px; color: var(--ink-faint); margin: -6px 0 16px; }
+  .persona button { font-family: var(--sans); font-size: 13px; padding: 3px 12px; border-color: rgba(201, 169, 106, 0.5); color: var(--ink-dim); }
+  .persona button[aria-pressed="true"] { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+  .q.now { border-color: var(--star); box-shadow: 0 0 18px rgba(246, 231, 176, 0.12); }
+  .q.notyet { border-style: dashed; }
+  .group { font-size: 14px; color: var(--gold); letter-spacing: 0.14em; margin: 26px 0 10px; }
+  .group:first-child { margin-top: 0; }
+  .empty { color: var(--ink-faint); border: 1px dashed rgba(201, 169, 106, 0.3); border-radius: 12px; padding: 16px; font-size: 15px; }
+
+  /* stage picker */
+  .act { margin: 6px 0 14px; }
+  .act h3 { font-weight: 400; font-size: 13.5px; color: var(--gold); letter-spacing: 0.14em; margin: 0 0 6px; }
+  .stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+  .stage { position: relative; display: block; cursor: pointer; }
+  .stage input { position: absolute; opacity: 0; pointer-events: none; }
+  .stage .card { display: block; border: 1px solid rgba(201, 169, 106, 0.25); border-radius: 10px; padding: 10px 12px; background: rgba(0, 0, 0, 0.15); transition: border-color .15s, background .15s; height: 100%; }
+  .stage .card b { font-weight: 400; display: block; font-size: 16px; }
+  .stage .card b i { font-style: normal; color: var(--gold); font-size: 13px; margin-right: 6px; }
+  .stage .card small { display: block; color: var(--ink-dim); font-size: 13.5px; line-height: 1.6; margin-top: 2px; }
+  .stage input:checked + .card { border-color: var(--star); background: rgba(246, 231, 176, 0.1); box-shadow: 0 0 18px rgba(246, 231, 176, 0.15); }
+  .stage input:focus-visible + .card { outline: 2px solid var(--gold); }
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .levels .card { padding: 14px 14px 12px; }
+  .levels .card b { font-size: 18px; }
+  .levels .card b i { font-size: 13.5px; margin-right: 8px; letter-spacing: 0.08em; }
+  .stages.acts { grid-template-columns: repeat(3, 1fr); }
+  .sub-q { font-size: 16px; color: var(--gold-soft); margin: 18px 0 8px; }
+  .sub-q.dim { color: var(--ink-faint); font-size: 14.5px; }
+  .check { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--ink-dim); margin: 10px 0 0; cursor: pointer; }
+  .check input { width: 18px; height: 18px; accent-color: var(--gold); flex: none; }
+
+  .q ul.think { margin: 0 0 10px; padding-left: 1.4em; font-size: 15.5px; line-height: 1.8; color: var(--ink); }
+  .q ul.think li { margin: 0; }
+  .q input[type=text] + .sub { margin-top: 14px; }
+  .person + .person { margin-top: 18px; padding-top: 4px; border-top: 1px dashed rgba(201, 169, 106, 0.35); }
+  .person .sub { display: flex; justify-content: space-between; align-items: baseline; }
+  .q .qh.tight { margin: -2px 0 6px; font-size: 13px; color: var(--ink-faint); }
+  .add-person { font-family: var(--sans); font-size: 13.5px; padding: 5px 14px; margin: 12px 0 4px; border-color: rgba(201, 169, 106, 0.6); color: var(--gold-soft); }
+  .p-tools { display: inline-flex; gap: 6px; }
+  .star-person { font-family: var(--sans); font-size: 12px; padding: 1px 10px; border-color: rgba(201, 169, 106, 0.45); color: var(--ink-dim); }
+  .star-person[aria-pressed="true"] { background: var(--gold); color: var(--bg-deep); border-color: var(--gold); }
+  .del-person { font-family: var(--sans); font-size: 12px; padding: 1px 10px; border-color: rgba(201, 169, 106, 0.35); color: var(--ink-faint); }
+  .step p.note { font-size: 13.5px; color: var(--ink-faint); margin: -4px 0 14px; line-height: 1.7; }
+  .hints { border-left: 2px solid var(--gold); padding: 4px 0 4px 16px; margin: 0 0 12px; }
+  .hints p { margin: 0 0 8px; font-size: 15px; }
+  .hints p b { font-weight: 400; color: var(--gold-soft); }
+
+  details.deeper { border: 1px solid rgba(201, 169, 106, 0.25); border-radius: 12px; padding: 12px 16px; margin: 0 0 14px; background: var(--panel); }
+  details.deeper summary { cursor: pointer; color: var(--gold-soft); font-size: 16px; }
+  details.deeper[open] summary { margin-bottom: 10px; }
+  details.deeper .free-n { color: var(--gold); font-size: 13px; letter-spacing: 0.1em; }
+
+  /* ---------- order ---------- */
+  label.f { display: block; margin: 0 0 16px; }
+  label.f > span { display: block; font-size: 15px; color: var(--gold-soft); margin-bottom: 6px; }
+  label.f > span small { color: var(--ink-faint); font-family: var(--sans); font-size: 12.5px; margin-left: 6px; }
+
+  /* ---------- map ---------- */
+  .mapbox { border: 1px solid var(--line); border-radius: 16px; padding: 28px 18px 22px; background: radial-gradient(ellipse at 50% 35%, rgba(201,169,106,0.08), transparent 65%); text-align: center; }
+  .map { position: relative; width: min(340px, 88vw); margin: 0 auto; aspect-ratio: 1; }
+  .map svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .map .center { position: absolute; inset: 22% 22%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .map .center .who { color: var(--gold-soft); font-size: 13px; letter-spacing: 0.1em; }
+  .map .center .jt { font-size: 16px; line-height: 1.6; margin-top: 4px; word-break: break-all; }
+  .here { margin: 18px 0 4px; font-size: 18px; }
+  .here b { font-weight: 400; color: var(--star); }
+  .here-sub { color: var(--ink-dim); font-size: 15px; margin: 0 0 18px; }
+  .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: left; margin-top: 10px; }
+  .role { border-radius: 10px; padding: 8px 10px; font-size: 13.5px; line-height: 1.55; border: 1px solid rgba(201,169,106,0.3); min-height: 56px; color: var(--ink-faint); }
+  .role b { display: block; font-weight: 400; font-size: 15px; color: var(--ink); }
+  .role.met { background: rgba(201,169,106,0.14); border-color: var(--gold); color: var(--gold-soft); }
+  .role.notyet { border-style: dashed; }
+  .legend { font-family: var(--sans); font-size: 12px; color: var(--ink-faint); margin-top: 12px; }
+
+  /* ---------- prompt ---------- */
+  .prompt-out { width: 100%; min-height: 260px; font-family: var(--sans); font-size: 13.5px; line-height: 1.75; overflow: auto; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 6px; }
+  button, .btn {
+    font: inherit; font-size: 15px; cursor: pointer; border-radius: 999px; padding: 9px 20px; text-decoration: none;
+    border: 1px solid var(--gold); color: var(--ink); background: transparent; display: inline-flex; align-items: center; gap: 6px;
+  }
+  button.primary { background: var(--gold); color: var(--bg-deep); }
+  button:hover, .btn:hover { box-shadow: 0 0 0 3px rgba(201,169,106,0.2); }
+  .toast { font-family: var(--sans); font-size: 13px; color: var(--star); min-height: 1.4em; }
+  .ai-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 0; }
+  .ai-links .btn { font-family: var(--sans); font-size: 13.5px; padding: 6px 14px; border-color: rgba(201,169,106,0.5); }
+  ol.how-to { padding-left: 1.4em; margin: 0 0 14px; }
+  ol.how-to li { margin-bottom: 4px; }
+
+  .after { border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 10px; margin-top: 36px; background: var(--panel); }
+  .after h3 { font-weight: 400; color: var(--gold-soft); margin: 0 0 10px; font-size: 19px; }
+  .after p { margin: 0 0 1em; }
+
+  .author-note { margin: 64px 0 0; padding: 4px 0 4px 20px; border-left: 2px solid var(--gold); }
+  .author-note h3 { font-weight: 400; font-size: 15px; color: var(--gold); letter-spacing: 0.14em; margin: 0 0 10px; }
+  .author-note p { margin: 0 0 0.6em; font-size: 17.5px; line-height: 1.9; }
+  .author-note .sign { text-align: right; color: var(--ink-dim); font-size: 15px; margin: 12px 0 0; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--ink-dim); }
+  footer a { color: var(--gold-soft); }
+  .tools-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .tools-row button { font-size: 13.5px; padding: 6px 14px; font-family: var(--sans); border-color: rgba(201,169,106,0.5); color: var(--ink-dim); }
+
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .how { grid-template-columns: 1fr; }
+    .levels, .stages.acts { grid-template-columns: 1fr; }
+    .roles { grid-template-columns: repeat(2, 1fr); }
+    .tbl { font-size: 14px; }
+    .tbl td:first-child { white-space: normal; width: 38%; }
+    .q { padding: 14px 13px 12px; }
+    .q .qt { font-size: 17.5px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #111; font-size: 11pt; }
+    .main-tabs, .guide-link, .guide-back, .progress, .btns, .ai-links, .tools-row, .privacy, .toast, .prompt-step, .persona, .story-tabs, .add-person, .del-person, .star-person:not([aria-pressed="true"]) { display: none !important; }
+    .wrap { max-width: none; }
+    input[type=text], textarea, select { background: #fff; color: #111; border: 1px solid #999; }
+    .q, .stage .card, .mapbox, .role, .how div, .after, details.deeper { background: #fff; border-color: #999; color: #111; box-shadow: none; }
+    .q .qh, .stage .card small, .step .desc, .here-sub, .role, .points dd, .tbl td, .tbl td:first-child, .tbl-note, .check { color: #333; }
+    .points dt, .overview h3, .tbl .act-row th, .group, .q .qn, .q .sub { color: #6b5420; }
+    .tbl th, .tbl td { border-bottom-color: #bbb; }
+    .hero .over, .step h2 .num, label.f > span, .act h3, .map .center .who, .here b, .after h3, details.deeper summary { color: #6b5420; }
+    .q { break-inside: avoid; }
+    section.step { padding-top: 24px; }
+    .map svg .ring { stroke: #6b5420; }
+    .map svg text { fill: #444; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="over">キャンベル『神話の力』で読む　英雄の旅と八つのアーキタイプ</p>
+  <h1>あなたの物語をつくる<br>ワークシート</h1>
+  <div class="rule"></div>
+</header>
+
+<nav class="main-tabs" id="mainTabs" role="tablist" aria-label="ページの切り替え">
+  <button type="button" role="tab" id="tab-work" data-panel="work" aria-controls="panel-work" aria-selected="true">ワーク</button>
+  <button type="button" role="tab" id="tab-guide" data-panel="guide" aria-controls="panel-guide" aria-selected="false">解説　英雄の旅と八つのキャラ</button>
+</nav>
+
+<div class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+
+<section class="overview" aria-labelledby="ov-h">
+  <h2 id="ov-h">はじめに　『神話の力』とは</h2>
+  <p>『神話の力』は、神話学者ジョーゼフ・キャンベルが晩年に、ジャーナリストのビル・モイヤーズと交わした対話です。1980年代半ばに収録され、キャンベルが亡くなった翌年の1988年にテレビ番組として放送され、同じ年に本になりました。学者の講義録ではありません。一人の老人が、世界中の神話を引きながら「人はどう生きればいいか」を語り続けた記録です。</p>
+  <p>キャンベルが語ったことは、大きく四つにまとめられます。</p>
+  <dl class="points">
+    <dt>神話は、意味を経験するためにある</dt>
+    <dd>物語が頭に入っていると、自分の身に起きていることとの似かよいに気づきます。「これはあの場面だ」と気づいた瞬間、混乱していた出来事に遠近が生まれます。</dd>
+    <dt>神話には四つの働きがある</dt>
+    <dd>神秘的な働き、宇宙論的な働き、社会的な働き、そして教育的な働き。いま誰もが向き合うべきなのは四つ目、どんな状況にあっても人の一生をどう生きるかを教える働きです。</dd>
+    <dt>世界中の神話には、一つの型がある</dt>
+    <dd>日常の世界を離れ（分離）、試練をくぐって変わり（イニシエーション）、得たものを持ち帰る（帰還）。「英雄の旅」です。</dd>
+    <dt>神話のない時代には、自分で神話を見つけるしかない</dt>
+    <dd>かつて共同体が用意してくれた儀式と物語は、いま一人ひとりの手に委ねられています。神話のない世界で、人は自ら神話にならなければならなくなりました。</dd>
+  </dl>
+  <p>この型を、ハリウッドのストーリー分析家クリストファー・ボグラーは十二の段階と八つの役（アーキタイプ）に整理しました。有名な物語に当てはめると、こうなります。タブを切り替えると、ほかの物語でも見られます。</p>
+  <div class="story-tabs" role="group" aria-label="物語を選ぶ"><button type="button" data-story-tab="sw" aria-pressed="true">スター・ウォーズ</button><button type="button" data-story-tab="sen" aria-pressed="false">千と千尋の神隠し</button><button type="button" data-story-tab="oz" aria-pressed="false">オズの魔法使い</button><button type="button" data-story-tab="hp" aria-pressed="false">ハリー・ポッター</button></div>
+  <div class="story" data-story="sw">
+  <p class="story-src">『スター・ウォーズ　エピソード4／新たなる希望』（1977年）</p>
+
+  <h3>英雄の旅の十二段階</h3>
+  <table class="tbl">
+    <thead><tr><th>段階</th><th>ルークの旅</th></tr></thead>
+    <tbody>
+      <tr class="act-row"><th colspan="2">第1幕　分離</th></tr>
+      <tr><td>1　日常の世界</td><td>タトゥイーンの水分農場。パイロットを夢見ながら、叔父に引き留められている</td></tr>
+      <tr><td>2　冒険への召命</td><td>R2-D2に隠されたレイアのホログラム</td></tr>
+      <tr><td>3　召命の拒否</td><td>オビ＝ワンの誘いを、農場の仕事を理由に断る</td></tr>
+      <tr><td>4　賢者との出会い</td><td>オビ＝ワンから、父のライトセーバーとフォースの教えを受ける</td></tr>
+      <tr><td>5　第一関門突破</td><td>叔父夫婦が殺され、オビ＝ワンと共にタトゥイーンを離れる</td></tr>
+      <tr class="act-row"><th colspan="2">第2幕　イニシエーション</th></tr>
+      <tr><td>6　試練、仲間、敵</td><td>モス・アイズリーでハン・ソロとチューバッカに出会う。ファルコン号での訓練</td></tr>
+      <tr><td>7　最も危険な場所への接近</td><td>トラクター・ビームでデス・スターに引き込まれる</td></tr>
+      <tr><td>8　最大の試練</td><td>レイア救出、ゴミ圧縮機、オビ＝ワンの死</td></tr>
+      <tr><td>9　報酬</td><td>レイアとデス・スターの設計図を持って脱出する</td></tr>
+      <tr class="act-row"><th colspan="2">第3幕　帰還</th></tr>
+      <tr><td>10　帰路</td><td>TIEファイターの追撃。デス・スターが反乱軍基地へ迫る</td></tr>
+      <tr><td>11　復活</td><td>トレンチ・ラン。照準コンピュータを切り、フォースを信じる</td></tr>
+      <tr><td>12　宝を持っての帰還</td><td>メダル授与式。「希望」を持ち帰る</td></tr>
+    </tbody>
+  </table>
+
+  <h3>旅の途中で出会う８つのキャラ（アーキタイプ）</h3>
+  <table class="tbl">
+    <thead><tr><th>アーキタイプ</th><th>人物</th></tr></thead>
+    <tbody>
+      <tr><td>英雄</td><td>ルーク・スカイウォーカー</td></tr>
+      <tr><td>師</td><td>オビ＝ワン・ケノビ（シリーズ全体ではヨーダも）</td></tr>
+      <tr><td>境界の守護者</td><td>サンドピープル（タスケン・レイダー）、ストームトルーパー</td></tr>
+      <tr><td>伝令</td><td>R2-D2（レイアのメッセージ）</td></tr>
+      <tr><td>影</td><td>ダース・ベイダー</td></tr>
+      <tr><td>変身者</td><td>ハン・ソロ（レイアも一部）</td></tr>
+      <tr><td>仲間</td><td>ハン・ソロ、チューバッカ、レイア、R2-D2、C-3PO</td></tr>
+      <tr><td>トリックスター</td><td>C-3PO</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="story" data-story="sen" hidden>
+  <p class="story-src">『千と千尋の神隠し』（宮崎駿監督、2001年）</p>
+  <h3>英雄の旅の十二段階</h3>
+  <table class="tbl">
+    <thead><tr><th>段階</th><th>千尋の旅</th></tr></thead>
+    <tbody>
+      <tr class="act-row"><th colspan="2">第1幕　分離</th></tr>
+      <tr><td>1　日常の世界</td><td>引っ越しの車の中。転校がいやで、ふてくされている</td></tr>
+      <tr><td>2　冒険への召命</td><td>森の奥の古いトンネル。両親がその先へ入っていく</td></tr>
+      <tr><td>3　召命の拒否</td><td>「行きたくない」と、トンネルの前で立ちすくむ</td></tr>
+      <tr><td>4　賢者との出会い</td><td>ハクに助けられ、生きのびるには「ここで働きたい」と言い続けろと教わる</td></tr>
+      <tr><td>5　第一関門突破</td><td>湯婆婆と契約し、名前を奪われて「千」になる</td></tr>
+      <tr class="act-row"><th colspan="2">第2幕　イニシエーション</th></tr>
+      <tr><td>6　試練、仲間、敵</td><td>油屋での仕事。リンに助けられ、カオナシに出会い、オクサレ様を洗う</td></tr>
+      <tr><td>7　最も危険な場所への接近</td><td>傷ついた竜のハクを追い、湯婆婆の部屋へ上がっていく</td></tr>
+      <tr><td>8　最大の試練</td><td>ハクに川の神の団子を飲ませ、暴れるカオナシと向き合う</td></tr>
+      <tr><td>9　報酬</td><td>電車で銭婆を訪ね、許される。みんなで編んだ髪留めをもらう</td></tr>
+      <tr class="act-row"><th colspan="2">第3幕　帰還</th></tr>
+      <tr><td>10　帰路</td><td>竜のハクの背に乗って油屋へ戻る。ハクの本当の名前を思い出す</td></tr>
+      <tr><td>11　復活</td><td>湯婆婆の最後の試し。並んだ豚の中に両親はいないと見抜く</td></tr>
+      <tr><td>12　宝を持っての帰還</td><td>振り返らずにトンネルを抜け、両親と元の世界へ。髪には、あの髪留め</td></tr>
+    </tbody>
+  </table>
+
+  <h3>旅の途中で出会う８つのキャラ（アーキタイプ）</h3>
+  <table class="tbl">
+    <thead><tr><th>アーキタイプ</th><th>人物</th></tr></thead>
+    <tbody>
+      <tr><td>英雄</td><td>荻野千尋（千）</td></tr>
+      <tr><td>師</td><td>ハク、銭婆</td></tr>
+      <tr><td>境界の守護者</td><td>釜爺（はじめは突き放し、のちに助ける）</td></tr>
+      <tr><td>伝令</td><td>古いトンネル、「すぐ戻れ」と告げるハク</td></tr>
+      <tr><td>影</td><td>湯婆婆</td></tr>
+      <tr><td>変身者</td><td>カオナシ、ハク（少年と竜）</td></tr>
+      <tr><td>仲間</td><td>リン、ハク、カオナシ</td></tr>
+      <tr><td>トリックスター</td><td>坊（ネズミの姿になって、旅についてくる）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="story" data-story="oz" hidden>
+  <p class="story-src">映画『オズの魔法使』（1939年）。ボグラー自身が『神話の法則』で使った例です</p>
+  <h3>英雄の旅の十二段階</h3>
+  <table class="tbl">
+    <thead><tr><th>段階</th><th>ドロシーの旅</th></tr></thead>
+    <tbody>
+      <tr class="act-row"><th colspan="2">第1幕　分離</th></tr>
+      <tr><td>1　日常の世界</td><td>カンザスの農場。「虹の彼方に」を歌い、ここではないどこかを夢見る</td></tr>
+      <tr><td>2　冒険への召命</td><td>意地悪なガルチさんが、愛犬トトを連れ去りに来る</td></tr>
+      <tr><td>3　召命の拒否</td><td>家出するが、マーベル教授に諭されて家へ引き返す</td></tr>
+      <tr><td>4　賢者との出会い</td><td>竜巻でオズの国へ。良い魔女グリンダから、ルビーの靴と「黄色いレンガの道をたどれ」の言葉</td></tr>
+      <tr><td>5　第一関門突破</td><td>マンチキンの国を離れ、黄色いレンガの道を歩きだす</td></tr>
+      <tr class="act-row"><th colspan="2">第2幕　イニシエーション</th></tr>
+      <tr><td>6　試練、仲間、敵</td><td>かかし、ブリキの木こり、臆病なライオンと出会う。西の悪い魔女が行く手を阻む</td></tr>
+      <tr><td>7　最も危険な場所への接近</td><td>オズに「魔女のほうきを持ってこい」と命じられ、魔女の城へ向かう</td></tr>
+      <tr><td>8　最大の試練</td><td>城に囚われ、砂時計が尽きるまでの命。かかしの火を消そうと水をかけ、魔女が溶ける</td></tr>
+      <tr><td>9　報酬</td><td>魔女のほうきを手に入れる</td></tr>
+      <tr class="act-row"><th colspan="2">第3幕　帰還</th></tr>
+      <tr><td>10　帰路</td><td>ほうきを持ってエメラルドの都へ。カーテンの陰のオズは、ただの人間だった</td></tr>
+      <tr><td>11　復活</td><td>気球に乗り遅れ、帰る道が消える。靴の力は最初からあったと教えられる</td></tr>
+      <tr><td>12　宝を持っての帰還</td><td>「おうちがいちばん」と唱えてカンザスへ。家族のもとで目を覚ます</td></tr>
+    </tbody>
+  </table>
+
+  <h3>旅の途中で出会う８つのキャラ（アーキタイプ）</h3>
+  <table class="tbl">
+    <thead><tr><th>アーキタイプ</th><th>人物</th></tr></thead>
+    <tbody>
+      <tr><td>英雄</td><td>ドロシー</td></tr>
+      <tr><td>師</td><td>良い魔女グリンダ（マーベル教授も）</td></tr>
+      <tr><td>境界の守護者</td><td>エメラルドの都の門番、魔女の城の衛兵</td></tr>
+      <tr><td>伝令</td><td>ガルチさん、竜巻</td></tr>
+      <tr><td>影</td><td>西の悪い魔女</td></tr>
+      <tr><td>変身者</td><td>オズの魔法使い（恐ろしい顔の正体は、ただの人間）</td></tr>
+      <tr><td>仲間</td><td>かかし、ブリキの木こり、臆病なライオン</td></tr>
+      <tr><td>トリックスター</td><td>トト（カーテンを引いて、オズの正体を暴く）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="story" data-story="hp" hidden>
+  <p class="story-src">『ハリー・ポッターと賢者の石』（原作1997年、映画2001年）</p>
+  <h3>英雄の旅の十二段階</h3>
+  <table class="tbl">
+    <thead><tr><th>段階</th><th>ハリーの旅</th></tr></thead>
+    <tbody>
+      <tr class="act-row"><th colspan="2">第1幕　分離</th></tr>
+      <tr><td>1　日常の世界</td><td>ダーズリー家の、階段下の物置で暮らしている</td></tr>
+      <tr><td>2　冒険への召命</td><td>ホグワーツからの入学許可証が、ふくろうで何通も届く</td></tr>
+      <tr><td>3　召命の拒否</td><td>おじのバーノンが手紙を取り上げ、一家で海の上の小屋へ逃げる</td></tr>
+      <tr><td>4　賢者との出会い</td><td>ハグリッドが現れ、ハリーが魔法使いだと告げる</td></tr>
+      <tr><td>5　第一関門突破</td><td>キングズ・クロス駅の9と3/4番線から、ホグワーツ特急に乗る</td></tr>
+      <tr class="act-row"><th colspan="2">第2幕　イニシエーション</th></tr>
+      <tr><td>6　試練、仲間、敵</td><td>ロン、ハーマイオニーと友だちになる。マルフォイとの対立、クィディッチ、トロールとの戦い</td></tr>
+      <tr><td>7　最も危険な場所への接近</td><td>賢者の石が狙われていると知り、仕掛けをくぐって地下へ（三頭犬、悪魔の罠、魔法使いのチェス）</td></tr>
+      <tr><td>8　最大の試練</td><td>最後の部屋で、クィレルと、その後頭部に宿るヴォルデモートに対峙する</td></tr>
+      <tr><td>9　報酬</td><td>みぞの鏡から、賢者の石を手に入れる</td></tr>
+      <tr class="act-row"><th colspan="2">第3幕　帰還</th></tr>
+      <tr><td>10　帰路</td><td>石を渡せと迫られる。逃げ場はない</td></tr>
+      <tr><td>11　復活</td><td>つかみかかったクィレルが母の愛の守りで焼かれ、ハリーは気を失う。医務室で目を覚ます</td></tr>
+      <tr><td>12　宝を持っての帰還</td><td>寮杯の逆転優勝。友だちと居場所を胸に、ダーズリー家へ帰る</td></tr>
+    </tbody>
+  </table>
+
+  <h3>旅の途中で出会う８つのキャラ（アーキタイプ）</h3>
+  <table class="tbl">
+    <thead><tr><th>アーキタイプ</th><th>人物</th></tr></thead>
+    <tbody>
+      <tr><td>英雄</td><td>ハリー・ポッター</td></tr>
+      <tr><td>師</td><td>ダンブルドア（ハグリッドも）</td></tr>
+      <tr><td>境界の守護者</td><td>バーノンおじさん、三頭犬フラッフィー</td></tr>
+      <tr><td>伝令</td><td>入学許可証を運ぶふくろう、ハグリッド</td></tr>
+      <tr><td>影</td><td>ヴォルデモート</td></tr>
+      <tr><td>変身者</td><td>スネイプ（敵に見えて、実は守っていた）、クィレル</td></tr>
+      <tr><td>仲間</td><td>ロン、ハーマイオニー、ネビル、ハグリッド</td></tr>
+      <tr><td>トリックスター</td><td>フレッドとジョージ（ウィーズリーの双子）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="tbl-note">アーキタイプは決まった性格ではなく、その場面で果たす役割だ。同じ人物が、場面によって別の役を担う。</p>
+  <p>このワークシートでは、本の問いに答えながら、この二つの表をあなた自身の旅に当てはめていきます。</p>
+</section>
+
+<p class="guide-back"><button type="button" class="primary" data-panel-go="work">ワークをはじめる</button></p>
+</div>
+
+<div class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+<div class="intro">
+  <blockquote>生きるとは、自分の物語をつくること</blockquote>
+  <p>河合隼雄は「生きるとは自分の物語をつくること」と話しました。人は出来事を物語として語り直せたとき、初めて人生を「自分の人生」として引き受けられます。</p>
+  <p>ならば、どうしたら自分自身の物語をつくれるでしょうか。作文や論文に型があるように、物語にも型があります。それを示したのが、キャンベルの『神話の力』でした。</p>
+  <p>このシートは、『神話の力』にもとづき、あなたの人生を神話の観点から眺める手助けとなるよう作成しました。ワークシートを埋めながら、あなた自身の物語を振り返ってください。問いに答えているうちに、自分が神話の過程のどこに立っているかが見えてきます。</p>
+  <p>最後にAIから「あなたを神話にたとえたとき、どんな神様か」「物語にたとえたなら、なんのキャラクターか」、そして今回のワークにもとづいた全般的なアドバイスを得られる依頼文をお渡しします。</p>
+  <p>ぜひお試しください。</p>
+
+  <div class="how">
+    <div><b>一　答える</b><span>本の問いに、答えられるものから。一言でかまいません。途中でやめても、続きから答えられます。</span></div>
+    <div><b>二　地図を見る</b><span>あなたの現在地と、出会った役が一枚の図になります。</span></div>
+    <div><b>三　AIに渡す</b><span>できた依頼文をコピーして、ふだん使っているAIに貼るだけ。</span></div>
+  </div>
+  <p class="privacy">答えは、この端末のブラウザの中にだけ保存されます。どこにも送信されません。AIに渡すかどうかは、あなたが決めてください。<span class="saved" id="saved"></span></p>
+  <p class="guide-link">英雄の旅の十二段階と、旅で出会う八つのキャラの解説は、<button type="button" class="linkish" data-panel-go="guide">「解説」タブ</button>にあります。</p>
+</div>
+
+<nav class="progress" id="progress" aria-label="進み具合"></nav>
+
+<!-- level -->
+<section class="step" id="level">
+  <h2><span class="num">コース</span>型の細かさを選ぶ</h2>
+  <p class="desc">小論文も、はじめは序破急や「問題提起・意見提示・展開・結論」のような大きな型で書き、だんだん細かく書けるようになります。物語の型も同じです。はじめての人は、三つの段階から始めてください。答えは、コースを変えても消えません。</p>
+  <div class="levels">
+    <label class="stage level"><input type="radio" name="level" value="basic" data-k="level">
+      <span class="card"><b><i>初級</i>三つの段階</b><small>分離・イニシエーション・帰還。旅を大きく三つに分けて、いまどこにいるかを見る。問いは十まで。</small></span></label>
+    <label class="stage level"><input type="radio" name="level" value="mid" data-k="level">
+      <span class="card"><b><i>中級</i>十二の段階</b><small>三つの段階から、十二の段階へ絞りこむ。通ってきた段階の問いと、八つの役の問いに答える。</small></span></label>
+    <label class="stage level"><input type="radio" name="level" value="adv" data-k="level">
+      <span class="card"><b><i>上級</i>十二の段階と深層</b><small>キャンベルの「深層」の問い、まだ出会っていない役からの逆算、一つの答えから書き継ぐ作業まで。</small></span></label>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="step" id="s1" data-step="1">
+  <h2><span class="num">一</span>旅を選ぶ</h2>
+  <p class="desc">現在地を測る前に、いま振り返りたい旅を一つだけ選びます。それぞれの問いに答えの例をつけました。あなたに近いものを選ぶと、このあとの問いにもその例が出ます。</p>
+  <div class="persona" data-persona-bar></div>
+  <div class="q" data-qcard>
+    <div class="qn"><span class="no"></span><span class="ok"></span></div>
+    <p class="qt">いま振り返りたい旅は何か。一行で。</p>
+    <p class="qh">「人生」ではなく、「この三年の転職」「父の介護」のように、始まりがはっきりしている旅を。迷ったら、考えると心がざわつくほうを。</p>
+    <p class="qx" data-ex="journey"></p>
+    <input type="text" data-k="journey">
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="step" id="s2" data-step="2">
+  <h2><span class="num">二</span>現在地</h2>
+  <p class="desc">考え込まず、直感で一つ。読んで少しどきっとした段階が、たぶん現在地です。</p>
+  <div class="q" data-qcard>
+    <div class="qn"><span class="no"></span><span class="ok"></span></div>
+    <p class="qt">いまのあなたに、いちばん当てはまるのはどれか。</p>
+    <div id="stagePicker"></div>
+    <label class="check" id="betweenLbl"><input type="checkbox" data-k="between"> 選んだ段階と、次の段階のあいだにいる</label>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="step" id="s3" data-step="3">
+  <h2><span class="num">三</span>旅の問い</h2>
+  <p class="desc">通ってきた段階の問いを、順に並べました。答えられる問いだけでかまいません。「いまの段階」の問いだけでも十分です。最後の「いちばん忘れられない場面」は、できれば書いてください。物語の山場になります。</p>
+  <div class="persona" data-persona-bar></div>
+  <div id="stageQs"></div>
+  <div class="q" data-qcard id="sceneQ">
+    <div class="qn"><span class="no"></span><span>物語の山場</span><span class="ok"></span></div>
+    <p class="qt">この旅で、いちばん忘れられない場面を一つ。</p>
+    <p class="qh">いつ・どこで・誰と・何が起きて、そのとき何を感じたか。うまく書かなくてかまいません。</p>
+    <p class="qx" data-ex="scene"></p>
+    <textarea data-k="scene" rows="4"></textarea>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="step" id="s4" data-step="4">
+  <h2><span class="num">四</span>人の問い</h2>
+  <p class="desc">アーキタイプは性格ではなく役割です。人だけでなく、本や出来事を思い浮かべてもかまいません。まだ思い当たらない役は「まだ」に印をつけてください。それも現在地の手がかりになります。<span id="archNote"></span></p>
+  <div class="persona" data-persona-bar></div>
+  <div id="archQs"></div>
+  <div class="q" data-qcard id="absenceQ" hidden>
+    <div class="qn"><span class="no"></span><span class="ok"></span></div>
+    <p class="qt">まだ出会っていない役から見える段階は、二で選んだ現在地と一致するか。ずれるなら、どちらが本当の現在地か。</p>
+    <div class="hints" id="absenceHints"></div>
+    <p class="qx" data-ex="absence"></p>
+    <textarea data-k="absence" rows="2"></textarea>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="step" id="s5" data-step="5">
+  <h2><span class="num">五</span>最後の問い</h2>
+  <div class="q" data-qcard id="nextQ">
+    <div class="qn"><span class="no"></span><span class="ok"></span></div>
+    <p class="qt">次の段階へ進むために必要な役は何か。その役を果たしてくれそうな人は、すでに身近にいないか。</p>
+    <p class="qh" id="nextHint"></p>
+    <select data-k="nextRole" id="nextRole"></select>
+    <span class="sub">心当たりの人・場所（なければ空欄で）</span>
+    <input type="text" data-k="nextWho" data-exph="nextWho">
+  </div>
+
+  <details class="deeper" id="deeper">
+    <summary>もっと深く：一つの答えから書き継ぐ（任意）</summary>
+    <p class="desc">キャンベルが勧めた夢の読み方を借ります。いちばん気になる段階か人物を一つ選び、思い浮かぶことを書く。それを読んで、また書く。三回くり返します。一回目は出来事が、二回目は気持ちが、三回目にはたいてい自分でも思っていなかった言葉が出てきます。</p>
+    <label class="f"><span>選んだ段階・人物</span><input type="text" data-k="image" data-exph="image"></label>
+    <label class="f"><span><span class="free-n">一回目</span></span><textarea data-k="free1" rows="2"></textarea></label>
+    <label class="f"><span><span class="free-n">二回目</span>　一回目を読んで</span><textarea data-k="free2" rows="2"></textarea></label>
+    <label class="f"><span><span class="free-n">三回目</span>　二回目を読んで</span><textarea data-k="free3" rows="2"></textarea></label>
+    <label class="f"><span>自分でも思っていなかった言葉が出てきたら、短く抜き出す</span><input type="text" data-k="keyword" data-exph="keyword"></label>
+  </details>
+
+  <div class="q" data-qcard id="rememberQ">
+    <div class="qn"><span class="no"></span><span class="ok"></span></div>
+    <p class="qt">あなたは、何によって覚えられたいか。</p>
+    <p class="qh">言いかえると、あなたの墓標には何と刻まれたいか。あなたの弔辞では、何を言ってもらいたいか。</p>
+    <div class="hints">
+      <p><b>ドラッカー</b>　十三歳のとき、宗教の先生がクラスの一人ひとりに「何によって覚えられたいか」と尋ねました。誰も答えられません。先生は笑って言いました。「いま答えられなくてもいい。でも、五十歳になっても答えられなければ、人生を無駄にしたことになる」。</p>
+      <p><b>シュンペーター</b>　若いころは「ヨーロッパ一の美女たちの恋人、ヨーロッパ一の馬術家、そしておそらく世界一の経済学者」として覚えられたいと語っていました。亡くなる五日前、同じ問いに「優秀な学生を何人か、一流の経済学者に育てた教師として」と答えたと、ドラッカーは書いています。</p>
+      <p><b>ウォーレン・バフェット</b>　墓石に刻んでほしい言葉として、「教師」を挙げていました。</p>
+      <p>答えは、年とともに変わってかまいません。いまの答えを書いてください。</p>
+    </div>
+    <p class="qx" data-ex="remember"></p>
+    <textarea data-k="remember" rows="2"></textarea>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="step" id="s6" data-step="6">
+  <h2><span class="num">六</span>AIへの注文</h2>
+  <p class="desc">AIに何を書いてもらうか。そのままでもかまいません。「鏡」では、まずAIが、あなたを神話の神や英雄に、そして物語の登場人物にたとえます。キャンベルの最初の本の題は『千の顔をもつ英雄』。あなたは、その千の顔のどれでしょう。続けてAIは、あなたの答えを根拠に、あなたが語る自分と、記録に映るあなたの食い違いを示し、神話の力をもとに助言します。自己認識は、ときに間違っています。耳に痛いことも書いてもらいます。「物語」は、あなたの答えを種にしてAIが自由に書く、おまけです。</p>
+  <label class="f"><span>AIに書いてもらうもの</span>
+    <select data-k="format">
+      <option value="mirror">鏡（答えを根拠に、あなたを映して助言する）</option>
+      <option value="fiction">物語（おまけ）：完全なフィクション</option>
+      <option value="remake">物語（おまけ）：好きな物語の書き直し</option>
+    </select></label>
+  <label class="f" id="mythSrcOpt"><span>たとえに使う神話</span>
+    <select data-k="mythsrc">
+      <option value="any">おまかせ（世界の神話から）</option>
+      <option value="jp">日本神話（古事記・日本書紀）</option>
+      <option value="gr">ギリシャ神話</option>
+      <option value="no">北欧神話</option>
+    </select></label>
+  <div id="remakeOpt">
+  <label class="f"><span>書き直す物語</span>
+    <select data-k="remake">
+      <option value="sw">スター・ウォーズ</option>
+      <option value="sen">千と千尋の神隠し</option>
+      <option value="oz">オズの魔法使い</option>
+      <option value="hp">ハリー・ポッター</option>
+      <option value="custom">ほかの物語（自分で書く）</option>
+    </select></label>
+  <label class="f" id="remakeCustomWrap"><span>好きな物語の名前<small>漫画・アニメ・映画・小説、なんでも</small></span>
+    <input type="text" data-k="remakeCustom" placeholder="例：ワンピース、ドラゴンボール、鬼滅の刃"></label>
+  <p class="note">物語の書き直しは、自分で楽しむための二次創作です。原作の文章やセリフは使わずに書いてもらいます。できた物語を公開するのは控えてください。</p>
+  </div>
+  <div id="storyOpts">
+  <label class="f"><span>物語でのあなたの呼び名<small>本名でも、あだ名でも</small></span>
+    <input type="text" data-k="name" data-exph="name"></label>
+  <label class="f"><span>文体</span>
+    <select data-k="style">
+      <option>おまかせ（いちばん面白くなる書き方で）</option>
+      <option>古い神話・昔話のように</option>
+      <option>現代を舞台にした短編小説のように</option>
+      <option>絵本のように、やさしい言葉で</option>
+      <option>散文詩のように</option>
+      <option>元の物語の雰囲気で（物語の書き直しのとき）</option>
+    </select></label>
+  <label class="f"><span>長さ</span>
+    <select data-k="length">
+      <option value="1500">ふつう（1,500字ほど）</option>
+      <option value="800">短め（800字ほど）</option>
+      <option value="3000">長め（3,000字ほど）</option>
+    </select></label>
+  </div>
+</section>
+
+<!-- map -->
+<section class="step" id="map" data-step="7">
+  <h2><span class="num">地図</span>あなたはいま、旅のここにいる</h2>
+  <div class="mapbox">
+    <div class="map">
+      <svg id="mapSvg" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
+      <div class="center"><div class="who" id="mapWho"></div><div class="jt" id="mapJourney"></div></div>
+    </div>
+    <p class="here" id="mapHere"></p>
+    <p class="here-sub" id="mapHereSub"></p>
+    <div class="roles" id="mapRoles"></div>
+    <p class="legend">金色＝問いに答えた　点線＝まだ出会っていない</p>
+  </div>
+</section>
+
+<!-- prompt -->
+<section class="step prompt-step" id="prompt" data-step="8">
+  <h2><span class="num">依頼文</span>AIに渡す</h2>
+  <ol class="how-to">
+    <li>「依頼文をコピー」を押す。</li>
+    <li>ふだん使っているAI（ChatGPT・Claude・Geminiなど）を開く。無料版で大丈夫です。</li>
+    <li>入力欄に貼りつけて、送信する。</li>
+  </ol>
+  <textarea class="prompt-out" id="promptOut" readonly></textarea>
+  <div class="btns">
+    <button class="primary" id="copyBtn" type="button">依頼文をコピー</button>
+    <button id="printBtn" type="button">シートを印刷・PDFに保存</button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="ai-links">
+    <a class="btn" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPTを開く</a>
+    <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">Claudeを開く</a>
+    <a class="btn" href="https://gemini.google.com/app" target="_blank" rel="noopener">Geminiを開く</a>
+  </div>
+
+  <div class="after">
+    <h3>鏡が届いたら</h3>
+    <p>鏡に映ったあなたが、自分で思っていたあなたと違っていたら、そこがいちばん大事なところです。すぐに受け入れなくても、すぐに退けなくてもかまいません。添えられた根拠の答えと、見比べてみてください。</p>
+    <p>当たっていると感じたら、それはAIが占ったからではなく、あなたの答えから読んでいるからです。AIが映せるのは、あなたが書いたことだけです。</p>
+    <p>違うと思ったら、その理由をAIに返して、対話を続けてください。「そこは違う。なぜなら……」と書くうちに、あなたにしか書けない一行が出てきます。</p>
+    <p>たとえられた神や登場人物が気になったら、その神話や物語を、元の本で読んでみてください。たとえの当たり外れより、読んで何を感じたかのほうが、あなたを映します。</p>
+    <p>その一行を、シートの答えに書き足してください。生きるとは、自分の物語をつくること。最後の一行は、あなたが書いてください。</p>
+    <p>物語（おまけ）を選んだなら、まず物語だけを読み、着想のもとはそのあとで。答えとまるで違う物語の中に、ふと自分が見える瞬間があります。</p>
+    <p>数か月たったら、もう一度このシートを開いてみてください。印の位置が動いていれば、あなたの旅は進んでいます。</p>
+  </div>
+</section>
+
+</div><!-- /panel-work -->
+
+<aside class="author-note" aria-label="著者より">
+  <h3>著者より</h3>
+  <p>僕もずっと神話の力の物語の形を知りたかったんです。こうしてAIさんと一緒に形にできて良かった。</p>
+  <p class="sign">松井勇人</p>
+</aside>
+
+<footer>
+  <p>このワークシートは、松井勇人『キャンベル『神話の力』で読む英雄の旅と八つのアーキタイプ』の「振り返りシート」と、各段階・各アーキタイプの「問い」をもとにしています。十二の段階それぞれの「いまここにいるサイン」と、問いの背景にある読み方は本で。<br>
+  <a href="https://www.amazon.co.jp/dp/B0HVDP4P2W" target="_blank" rel="noopener">Kindleで読む（Amazon）</a></p>
+  <div class="tools-row">
+    <button type="button" id="exportBtn">答えをファイルに保存</button>
+    <button type="button" id="importBtn">保存したファイルを読み込む</button>
+    <button type="button" id="resetBtn">すべて消して最初から</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(() => {
+  const KEY = 'myth-worksheet-v2';
+
+  const ACTS = [
+    { name: '第一幕　分離', from: 1, to: 5 },
+    { name: '第二幕　イニシエーション', from: 6, to: 9 },
+    { name: '第三幕　帰還', from: 10, to: 12 },
+  ];
+  const actOf = i => ACTS.find(a => i >= a.from && i <= a.to).name;
+
+  // 問い（q）は本の原稿どおり。h は現在地を選ぶための短い手がかり、luke は冒頭の表と同じ。
+  const STAGES = [
+    null,
+    { n: '日常の世界', h: '物足りなさを抱えたまま、毎日はそれなりに回っている。',
+      q: 'あなたの「農場」は何か。そこには何が欠けているか。',
+      luke: 'タトゥイーンの水分農場。パイロットを夢見ながら、叔父に引き留められている' },
+    { n: '冒険への召命', h: '気になる知らせや一言が届いて、頭から離れない。',
+      q: '最近、あなた宛てではないのに、自分宛てだと感じた知らせはあったか。',
+      luke: 'R2-D2に隠されたレイアのホログラム' },
+    { n: '召命の拒否', h: '行くべきだと分かっていながら、理由をつけて断っている。',
+      q: 'あなたには、今すべきことがある。何を理由に断っているか。\nその理由は、本当にあなたのものか。',
+      luke: 'オビ＝ワンの誘いを、農場の仕事を理由に断る' },
+    { n: '賢者との出会い', h: '言葉や道具を手渡し、背中を押してくれる人が現れた。',
+      q: 'あなたに道具や武器を渡した人は誰か。\nその道具や武器を使わずにしまってはいないか。',
+      luke: 'オビ＝ワンから、父のライトセーバーとフォースの教えを受ける' },
+    { n: '第一関門突破', h: 'もう戻れない一歩を踏み出した。新しい世界はまだ読めない。',
+      q: 'あなたが越えた境界はどこか。\n越えたとき、何を捨てたか。後に残したか。',
+      luke: '叔父夫婦が殺され、オビ＝ワンと共にタトゥイーンを離れる' },
+    { n: '試練、仲間、敵', h: '小さなテストの毎日。誰を信じればいいか見極めている。',
+      q: '新しい世界で、あなたが最初に学ばされたルールは何か。',
+      luke: 'モス・アイズリーでハン・ソロとチューバッカに出会う。ファルコン号での訓練' },
+    { n: '最も危険な場所への接近', h: 'ずっと避けてきた核心の、すぐ手前まで来ている。',
+      q: 'あなたが近づきつつある「洞窟」は何か。\nそこに何がいると思っているか。',
+      luke: 'トラクター・ビームでデス・スターに引き込まれる' },
+    { n: '最大の試練', h: '頼ってきたものが崩れた。古いやり方では越えられない。',
+      q: 'あなたの旅で死んだのは何か。\nあるいは、いま死のうとしているのはあなたのどの部分か。',
+      luke: 'レイア救出、ゴミ圧縮機、オビ＝ワンの死' },
+    { n: '報酬', h: '抜けた。何かをつかんだ。でも、まだ終わってはいない。',
+      q: 'あなたが試練から持ち帰ったものは何か。\n物か、知恵か、愛か。',
+      luke: 'レイアとデス・スターの設計図を持って脱出する' },
+    { n: '帰路', h: '元の場所へ戻る途中。古い自分に引き戻されそうになる。',
+      q: 'あなたを追うものは何か。',
+      luke: 'TIEファイターの追撃。デス・スターが反乱軍基地へ迫る' },
+    { n: '復活', h: '学んだことが本番で試されている。最後に手放すものがある。',
+      q: 'あなたが最後に手放さなければならない「照準コンピュータ」は何か。',
+      luke: 'トレンチ・ラン。照準コンピュータを切り、フォースを信じる' },
+    { n: '宝を持っての帰還', h: '持ち帰ったものを、誰かに手渡しはじめている。',
+      q: 'あなたの宝は、誰に届けるべきものか。',
+      luke: 'メダル授与式。「希望」を持ち帰る' },
+  ];
+  const FATHER = {
+    k: 'st9d', label: '深層　イニシエーション（通過儀礼）',
+    q: 'あなたが和解しなければならない「父」は誰か。\nあるいは、何か。',
+    hint: 'キャンベルの「父との一体化」。自分を超えた力、恐れてきた権威との和解。相手は父とは限らない。',
+  };
+  const RETURN = [
+    { k: 'ret1', q: 'あなたが戻りたくない「向こう側」はどこか。' },
+    { k: 'ret2', q: 'そこで得たものを日常の言葉に翻訳すると何か。' },
+    { k: 'ret3', q: '旅を経て、あなたが恐れなくなったものは何か。' },
+  ];
+  const ARCH = [
+    { k: 'hero',      n: '英雄',           en: 'Hero',               sw: 'ルーク・スカイウォーカー',
+      h: '怖くても進んだときのあなた。', ny: 'まだ、自分を英雄だと思えない',
+      q: 'あなたの旅で、あなたはどんな不完全さを抱えた英雄か。' },
+    { k: 'mentor',    n: '師',             en: 'Mentor',             sw: 'オビ＝ワン・ケノビ',
+      h: '知恵・道具・言葉を渡してくれた人。',
+      q: 'あなたの師は誰か。その人から受け取ったものを、あなたは今、誰に渡しているか。',
+      split: { who: 'あなたの師は誰か。', think: ['師から受け取ったものは何か。', '世界や愛する人にただ一つだけ伝えられるとしたら、何を伝えるか。'] } },
+    { k: 'guardian',  n: '境界の守護者',   en: 'Threshold Guardian', sw: 'サンドピープル、ストームトルーパー',
+      h: '入口で「行くな」と止めた人や出来事。',
+      q: 'あなたを引き止めているのは誰か。あるいは、自分自身か。そしてあなたは今、誰かの境界の前に立っていないか。' },
+    { k: 'herald',    n: '伝令',           en: 'Herald',             sw: 'R2-D2',
+      h: '旅の始まりを知らせた人・本・出来事。',
+      q: 'あなたの旅を始めた知らせは、何に乗ってやってきたか。そして今、あなた自身が誰かに知らせを運んでいないか。' },
+    { k: 'shadow',    n: '影',             en: 'Shadow',             sw: 'ダース・ベイダー',
+      h: 'なぜか強く反発してしまう相手。',
+      q: 'あなたが最も嫌う人の中に、あなた自身の何が映っているか。そしてその誰かは、あなたの中に何を見ているか。',
+      split: { who: 'あなたが最も嫌う人は誰か。', think: ['なぜ嫌いなのか。', 'あなたとどう似ていないか。', 'その影はあなたをどう見ているか。'] } },
+    { k: 'shifter',   n: '変身者',         en: 'Shapeshifter',       sw: 'ハン・ソロ',
+      h: '味方か敵か、まだ決めかねている人。',
+      q: '敵か味方か決めかねている人は誰か。そしてなぜ、あなたはその人をどちらかに決めなければならないと思っているのか。' },
+    { k: 'ally',      n: '仲間',           en: 'Ally',               sw: 'チューバッカ、レイア、ハン・ソロ',
+      h: '一人では越えられないとき、そばにいた人。',
+      q: 'あなたの旅の仲間は誰か。そしてあなたは、誰の旅の仲間になっているか。',
+      split: { who: 'あなたの旅の仲間は誰か。', think: ['なぜ好きか。', 'あなたとどう似ているか。', 'その人はあなたをどう見ているか。'] } },
+    { k: 'trickster', n: 'トリックスター', en: 'Trickster',          sw: 'C-3PO',
+      h: '深刻さを笑いでほどいてくれた人。',
+      q: '最近、あなたの深刻さを笑い飛ばしてくれた人は誰か。そしてあなたは、自分自身を笑えているか。' },
+  ];
+  const ABSENCE = {
+    herald:    ['日常の世界', '知らせがまだ来ていないか、来ているのに聞き流しているのかもしれません。'],
+    mentor:    ['召命の拒否', '背中を押してくれる人がいないまま、足踏みしているのかもしれません。'],
+    guardian:  ['境界の手前', '止められないのは、まだ境界に近づいていないからかもしれません。'],
+    ally:      ['試練の入口', '一人で背負いすぎて、頼る相手をまだ選べていないのかもしれません。'],
+    shadow:    ['最も危険な場所の手前', '核心にある闇を、まだ見ていないのかもしれません。'],
+    shifter:   ['特別な世界の入口', '人を敵か味方かに、早く決めすぎているのかもしれません。'],
+    trickster: ['段階を問わず', '深刻になりすぎていないか。足元を見直す合図かもしれません。'],
+    hero:      ['旅の手前', '自分を、まだ自分の旅の主人公に数えていないのかもしれません。'],
+  };
+
+  // 答えの例（四つの旅）。倣って書けるように、問いごとに一つずつ。
+  const EX_ORDER = ['college', 'dropout', 'heartbreak', 'work', 'sport', 'illness', 'restart', 'retire60'];
+  const EX = {
+    college: {
+      label: '学生・進学',
+      journey: '地元を離れ、大学で一人暮らしをはじめた一年目の旅',
+      name: 'ソウ',
+      st1: '生まれ育った町。家族も友だちもいて安心だけれど、この先もずっと同じ景色だと思うと息苦しかった。',
+      st2: '進路指導室に貼ってあった、遠くの大学のポスター。誰に向けたものでもないのに、目が離れなかった。',
+      st3: '県外の大学を受けると親に言うこと。理由は「お金がかかるから」。でも本当は、家を出るのがこわいのは自分のほうかもしれない。',
+      st4: '高校の担任。くれたのは「一度、外から地元を見てこい」という言葉。まだ意味をわかりきれていない。',
+      st5: '引っ越しの朝、駅で家族と別れたとき。子ども部屋の自分を後に残した。',
+      st6: '大学では、誰も時間割を決めてくれない。自分で選んだことしか身につかない。',
+      st7: 'ゼミの最初の発表。そこには、方言を笑われた日の自分がいる気がする。',
+      st8: '「地元では優等生だった」という自分。最初のレポートの評価で、それが死んだ。',
+      st9: '知恵。わからないと言えば、助けてくれる人がいる。',
+      st9d: '「地元に残れ」と言った祖父。あるいは、家を継がない自分を責める気持ち。',
+      st10: 'ホームシックと、「やっぱり地元に帰ろうか」という声。',
+      st11: '高校で通用した勉強のやり方。最後は、自分で問いを立てる力を信じたい。',
+      st12: '地元を出るかどうか迷っている、母校の後輩に。',
+      ret1: '夜中まで友だちと語り合った、大学近くの小さな部屋。',
+      ret2: '知らない場所でも、自分から話しかければ居場所はできる。',
+      ret3: '一人で決めること。',
+      ar_hero: '人見知りで、最初の一言がなかなか出ない英雄。',
+      arn_mentor: '高校の担任',
+
+      arm_mentor: '高校三年の夏、三者面談の教室で、母と一緒に',
+      ar_mentor: '受け取ったのは「外から見てこい」という言葉。ただ一つ伝えるなら、「離れても、帰る場所はなくならない」。',
+      ar_guardian: '「お金がかかる」と言う親。でも一番引き止めていたのは、自分の不安。私も、妹が地元を出るのを止めようとしていないか。',
+      ar_herald: '進路指導室のポスターに乗ってきた。いま私は、地元の後輩に大学の話を運んでいる。',
+      arn_shadow: '何でもそつなくこなす、都会育ちの同級生',
+
+      arm_shadow: '大学一年の四月、オリエンテーションの班分けで、隣の席の友だちと一緒に',
+      ar_shadow: '嫌いなのは、苦労していないように見えるから。私は不器用で、何をするにも時間がかかる。向こうは、私の素朴さを見ているのかもしれない。',
+      ar_shifter: '面倒見がいいけれど、ときどき冷たい寮の先輩。決めておかないと、どう接していいかわからないから。',
+      arn_ally: '同じ授業で隣に座った友だち',
+
+      arm_ally: '大学一年の四月、最初の英語の授業で。ひとりで座っていたら、隣に来た',
+      ar_ally: '好きなのは、知らないことを知らないと言えるところ。二人とも、地方から出てきた。向こうは、私を「話しやすい人」と思っているらしい。',
+      ar_trickster: '私の方言をまねして、一緒に笑ってくれた友だち。自分の訛りを、ようやく笑えるようになった。',
+      absence: '境界の守護者がまだいない。止める人がいないのは、まだ本当の挑戦を始めていないからかもしれない。',
+      nextWho: '同じ学部で、留学から戻ってきた先輩',
+      keyword: '本当は、帰る場所がほしかった',
+      remember: '知らない町で、人が帰ってこられる場所をつくった人として。',
+
+      scene: '五月の連休明けの夜、アパートの部屋で、ひとりでカップ麺を食べていたら、母から段ボールが届いた。地元の駄菓子と「無理せんでいい」のメモ。泣きながら、帰りたいのか、帰りたくないのか、分からなかった。',
+      image: '引っ越しの朝の、駅のホーム',
+    },
+    dropout: {
+      label: '学生・退学',
+      journey: '大学をやめて、もう一度自分の道を選び直す旅',
+      name: 'ナギ',
+      st1: '親が勧めた学部の教室。単位はとれているのに、ここにいる理由が自分の中に見つからなかった。',
+      st2: '専門学校に通う友だちの、楽しそうな話。私に向けた話ではないのに、帰ってから何度も思い出した。',
+      st3: '親に「やめたい」と伝えること。理由は「学費を無駄にさせたくない」。でも本当は、がっかりされるのがこわいだけかもしれない。',
+      st4: 'アルバイト先の店長。くれたのは「好きなことの話をするときだけ、顔が違う」という一言。まだ信じきれていない。',
+      st5: '退学届を出した日。「〇〇大学の学生」という肩書きを捨てた。',
+      st6: '肩書きがないと、自分で自分を説明しなければならない。',
+      st7: '親戚の集まり。そこには「中退した子」と見られる自分がいる気がする。',
+      st8: '「みんなと同じ道を行けば安心」という考え。',
+      st9: '知恵。遠回りに見える道にも、その道でしか会えない人がいる。',
+      st9d: '期待をかけてくれた父。あるいは「途中でやめるのは負け」という思い込み。',
+      st10: '同級生の就職の知らせと、「やっぱり戻ればよかった」という声。',
+      st11: '学歴という物差し。最後は、自分で選んだことを信じたい。',
+      st12: '同じように、やめるかどうか迷っている後輩に。',
+      ret1: '好きなことに一日中打ちこめた、専門学校の実習室。',
+      ret2: '道を変えることは、逃げることとは限らない。',
+      ret3: '人と違う道を行くこと。',
+      ar_hero: '決めるまでに時間がかかる、迷いの多い英雄。',
+      arn_mentor: 'アルバイト先の店長',
+
+      arm_mentor: '大学二年の冬、駅前のカフェのアルバイトの面接で、ひとりで',
+      ar_mentor: '受け取ったのは「好きな顔をしているほうへ行け」という言葉。ただ一つ伝えるなら、「やめることも、選ぶことのうち」。',
+      ar_guardian: '「せめて卒業だけは」と言う親。でも一番引き止めているのは、世間の目を気にする自分。私も、弟の進路の前に立っていないか。',
+      ar_herald: '友だちの何気ない話に乗ってきた。いま私は、迷っている後輩に自分の話を運んでいる。',
+      arn_shadow: '大学に残って、順調に就職を決めた同級生',
+
+      arm_shadow: '退学届を出した日、学食で、ゼミの仲間と一緒に',
+      ar_shadow: '嫌いなのは、一度も迷っていないように見えるから。私は、決めるまでに何度も立ち止まる。向こうは、私の思いきりを見ているのかもしれない。',
+      ar_shifter: '応援しているのか心配しているのか分からない母。決めておかないと、話すのがこわいから。',
+      arn_ally: '同じ時期に進路を変えた友だち',
+
+      arm_ally: '退学した年の春、専門学校の説明会で。母と一緒に来ていたときに',
+      ar_ally: '好きなのは、人の選択を笑わないところ。二人とも、一度レールを降りた。彼女は、私を「先に跳んだ人」と見ているらしい。',
+      ar_trickster: '「おれも中退組だ」と笑った叔父。自分の遠回りを、すこし笑えるようになった。',
+      absence: '仲間がまだいない。一人で決めて一人で背負おうとして、試練の入口で立ち止まっているのかもしれない。',
+      nextWho: '同じように道を変えて、いまの仕事についた先輩',
+      keyword: '本当は、自分で選んだと言いたかった',
+      remember: '選び直していいと、あとから来る人に見せた人として。',
+
+      scene: '退学届を出した帰り、大学の正門を振り返らずに出た。駅までの坂で、店長から「今日シフト入れる？」とメッセージが来て、なぜか笑ってしまった。自由で、こわかった。',
+      image: '退学届を出した帰りの、キャンパスの坂道',
+    },
+    sport: {
+      label: 'スポーツ・習い事',
+      journey: '四十歳で走りはじめ、フルマラソンを完走するまでの旅',
+      name: '走る人',
+      st1: '会社と家の往復。健康診断の数字だけが、毎年少しずつ悪くなっていく。',
+      st2: '同級生がフルマラソンを完走したという投稿。私宛てではないのに、何度も見返した。',
+      st3: '大会に申し込むこと。理由は「仕事が忙しい」。でも本当は、途中で歩くのが恥ずかしいだけかもしれない。',
+      st4: 'ランニングクラブのコーチ。くれた練習メニューを、まだ半分しかやっていない。',
+      st5: 'エントリーの支払いボタンを押した夜。言い訳の余地を捨てた。',
+      st6: '速く走るより、ゆっくり長く走るほうが強くなる。',
+      st7: '三十キロの壁。そこには、運動会でいつもビリだった自分がいる気がする。',
+      st8: '若いころの体力で押し切れる、という思い込み。膝の故障で、それが死んだ。',
+      st9: '知恵。体の声を聞くこと。',
+      st9d: '「いい年をして」と言いそうな父。あるいは、年齢という見えない壁。',
+      st10: '仕事の繁忙期と、「もうやめてもいい」という声。',
+      st11: 'ペースを知らせる腕時計。最後は、自分の呼吸を信じたい。',
+      st12: '走りはじめたばかりの、職場の後輩に。',
+      ret1: '早朝の河川敷。走っているときだけ、頭が静かになる。',
+      ret2: '続けていれば、体は少しずつ応えてくれる。',
+      ret3: '人より遅いこと。',
+      ar_hero: '見栄っぱりで、つい無理をしてしまう英雄。',
+      arn_mentor: 'クラブのコーチ',
+
+      arm_mentor: '四十歳の春、河川敷のランニングクラブの体験会で、同僚と一緒に',
+      ar_mentor: '受け取ったのは「ゆっくりでいい」という言葉。ただ一つ伝えるなら、「始めるのに、遅すぎることはない」。',
+      ar_guardian: '「膝を痛めるよ」と言う家族。でも一番引き止めているのは、年齢を言い訳にする自分。私も、息子の挑戦の前に立っていないか。',
+      ar_herald: '同級生のSNSに乗ってきた。いま私は、後輩に大会の話を運んでいる。',
+      arn_shadow: 'タイム自慢ばかりするクラブの人',
+
+      arm_shadow: 'はじめての十キロレースのあと、打ち上げの居酒屋で、クラブの仲間と一緒に',
+      ar_shadow: '嫌いなのは、速さで人を測るから。私は、楽しく続けることのほうを大事にしたい。向こうは、私の続ける力を見ているのかもしれない。',
+      ar_shifter: 'いつも並走してくる、同じクラブの人。抜かれたくないから、敵にしておきたいのかもしれない。',
+      arn_ally: '一緒に朝練する同僚',
+
+      arm_ally: '四十歳の春、健康診断の帰り道で。二人とも、同じ数値を注意されていた',
+      ar_ally: '好きなのは、雨の日もやってくるところ。二人とも、四十を過ぎてから走りはじめた。向こうは、私を「休まない人」と見ているらしい。',
+      ar_trickster: '給水所で、かぶりものをして応援していた人。ゴール手前で転んだ自分を、ようやく笑えるようになった。',
+      absence: 'トリックスターがまだ。タイムにこだわって、深刻になりすぎているのかもしれない。',
+      nextWho: '去年完走した、クラブの先輩',
+      keyword: '遅くても、ゴールはある',
+      remember: '遅くても、最後まで走りきった人として。',
+
+      scene: 'はじめてのフルマラソンの三十五キロ地点。足が止まり、歩道の縁に座りこんだ。知らない子どもが紙コップを差し出して「がんばって」と言った。立ち上がったとき、走っているのは自分のためだけじゃないと思った。',
+      image: '三十キロ地点で見た、川沿いの夕日',
+    },
+    work: {
+      label: '仕事',
+      journey: 'はじめて部下をもち、チームを任された一年の旅',
+      name: 'サトミ',
+      st1: '言われた仕事を、言われたとおりにこなす毎日。評価はされるが、手応えがない。',
+      st2: '別の部署の人事異動の発表。自分の名前はないのに、胸がざわついた。',
+      st3: 'チームリーダーを引き受けること。理由は「まだ経験が足りない」。でもそれは、失敗したくない気持ちの言いかえかもしれない。',
+      st4: '前のリーダー。くれた引き継ぎノートを、まだ開いていない。',
+      st5: '辞令を受けた日。「現場でいちばん手が速い人」という居場所を捨てた。',
+      st6: '自分でやるより、任せるほうが難しい。',
+      st7: '年上の男性部下との面談。そこには「女性だから」となめられる自分がいる気がする。',
+      st8: '全部自分でやれば何とかなる、という自信。',
+      st9: '知恵。人は、指示されたときより任されたときに動く。',
+      st9d: '何でも一人で決めていた前の上司。あるいは「上に立つ人は強くあるべき」という思い込み。',
+      st10: '目の前の数字と、「自分でやったほうが早い」という昔の癖。',
+      st11: '細かすぎるチェックリスト。最後は、チームを信じて任せたい。',
+      st12: '来年リーダーになる後輩に。',
+      ret1: 'チームで大きな案件をやりとげた、あのプロジェクトの日々。',
+      ret2: '任せることは、手を抜くことではない。',
+      ret3: '部下の前で「わからない」と言うこと。',
+      ar_hero: '何でも抱えこんで、人に任せられない英雄。',
+      arn_mentor: '前のリーダー',
+
+      arm_mentor: '入社三年目、はじめての大きなトラブルの夜、会議室で、チームのみんなと一緒に',
+      ar_mentor: '受け取ったのは「困ったら一人で決めるな」という言葉。ただ一つ伝えるなら、「頼ることも、仕事のうち」。',
+      ar_guardian: '「まだ早い」と言う先輩。でも一番引き止めているのは、自分の自信のなさ。私も、部下の提案の前に立っていないか。',
+      ar_herald: '上司からの一本の電話に乗ってきた。いま私は、後輩に次の異動の話を運んでいる。',
+      arn_shadow: '上にだけ愛想のいい同期',
+
+      arm_shadow: '入社式の日、新人研修の同じ班で',
+      ar_shadow: '嫌いなのは、評価のためだけに動いているように見えるから。私は、まず現場の声を聞く。向こうは、現場に信頼されている私を見ているのかもしれない。',
+      ar_shifter: '何を考えているかわからない、年上の部下。決めておかないと、身構えられないから。',
+      arn_ally: '愚痴を聞いてくれる他部署の同期',
+
+      arm_ally: '昇進の内示が出た週、社員食堂で、たまたま相席になって',
+      ar_ally: '好きなのは、愚痴を笑い話に変えてくれるところ。二人とも、はじめて部下をもった。彼は、私を「弱音を言える相手」と思っているらしい。',
+      ar_trickster: '会議で場違いな冗談を言う後輩。自分の深刻さは、半分くらいなら笑える。',
+      absence: '影がまだいない。試練の段階だと思っていたが、順調すぎる。核心の洞窟は、まだ先にあるのかもしれない。',
+      nextWho: '別の部署で、長くリーダーを続けている先輩',
+      keyword: '本当は、任せてほしかった',
+      remember: '一人で抱えこまないチームを、残した人として。',
+
+      scene: 'はじめての評価面談で、年上の部下に「任せてもらえないなら辞めます」と言われた。会議室で、すぐに返事ができなかった。その夜、前のリーダーに電話をかけた。悔しくて、少しほっとした。',
+      image: '辞令を受けた日の、帰りの電車の窓',
+    },
+    illness: {
+      label: '病気',
+      journey: '四十代で乳がんが見つかり、治療を経て、からだと生き方を見つめ直す旅',
+      name: 'ユキ',
+      st1: '仕事と家族の世話で埋まった毎日。疲れていても、自分のからだのことはいつも後回しだった。',
+      st2: '同僚が検診で病気を見つけたという話。私のことではないのに、その週末には検診を予約していた。',
+      st3: '精密検査を受けること。理由は「仕事が立てこんでいるから」。でも本当は、結果を知るのがこわいだけかもしれない。',
+      st4: '同じ病気を経験した看護師さん。くれたのは「治療は、あなたが選んでいいんですよ」という言葉。まだ自分では選べずにいる。',
+      st5: '手術の朝、ベッドの上で名前を確かめられたとき。「元気な私」を後に残した。',
+      st6: '具合の悪い日は、休んでいい。休むことも治療のうち。',
+      st7: 'お風呂の鏡で、手術のあとをまっすぐ見ること。そこには、前の私には戻れないという事実が待っている気がする。',
+      st8: '「何でも自分でできる私」。髪が抜けはじめた朝に、それが死んだ。',
+      st9: '愛。弱った私を、家族も友人も見捨てなかった。',
+      st9d: '思いどおりにならない、このからだ。あるいは、人はいつか死ぬという事実。',
+      st10: '再発への不安と、「早く元の生活に戻らなきゃ」という焦り。',
+      st11: '検査の数値ばかり追いかける癖。最後は、からだの感覚を信じたい。',
+      st12: '同じ診断を受けて、いま眠れずにいる誰かに。',
+      ret1: '治療のあいだの、自分のからだのことだけを考えていればよかった時間。',
+      ret2: 'からだは、ときどき頭より先に本当のことを知っている。',
+      ret3: '弱っているところを、人に見せること。',
+      ar_hero: '弱音を吐くのが下手で、平気なふりをしてしまう英雄。',
+      arn_mentor: '同じ病気を経験した看護師さん',
+
+      arm_mentor: '告知の翌週、病院の相談室で、夫と一緒に',
+      ar_mentor: '受け取ったのは「選んでいい」という言葉。ただ一つ伝えるなら、「からだの声を、聞いていい」。',
+      ar_guardian: '「無理しないで」と言う夫。でも一番引き止めているのは、病気を人に知られたくない自分。私も、娘の「やってみたい」の前に立っていないか。',
+      ar_herald: '同僚の検診の話に乗ってきた。いま私は、友人たちに検診の話を運んでいる。',
+      arn_shadow: 'いつも明るくふるまう、SNSの闘病記の人',
+
+      arm_shadow: '治療が始まった夜、眠れずにスマホを見ていて、ひとりで',
+      ar_shadow: '嫌いなのは、つらさを少しも見せないから。私は、弱っているときは弱っていたい。その人は、弱さを隠さない私を見ているのかもしれない。',
+      ar_shifter: '励ましてくれるけれど、ときどき「食べ物のせいでは」と言ってくる義母。決めておかないと、身構えていられないから。',
+      arn_ally: '同じ時期に治療をした、患者会の友人',
+
+      arm_ally: '二回目の抗がん剤の日、点滴室の隣のベッドで',
+      ar_ally: '好きなのは、検査の結果を一緒に待ってくれるところ。二人とも、同じ季節に髪をなくした。彼女は、私を「先に笑える人」と見ているらしい。',
+      ar_trickster: 'ウィッグを見て「似合うじゃん、別人みたい」と笑った息子。抜けた髪のことを、少し笑えるようになった。',
+      absence: '影がまだいない。病気だけを敵にして、自分の中の何かから目をそらしているのかもしれない。',
+      nextWho: '治療を終えて、仕事に戻った患者会の先輩',
+      keyword: '本当は、からだはずっと知っていた',
+      remember: '病気のあとも、自分で選んで生きた人として。',
+
+      scene: '告知の日。診察室を出て、夫と病院の売店でおにぎりを買った。駐車場の車の中で、二人で黙って食べた。味がしなかった。でも、生きている、と思った。',
+      image: '手術の前の夜、病室の窓から見た街の灯り',
+    },
+    heartbreak: {
+      label: '失恋',
+      journey: '七年付き合った人に去られ、ひとりの暮らしを立て直す旅',
+      name: 'ミオ',
+      st1: '二人で暮らした部屋。週末の予定も将来の話も、「二人で」が前提だった。その中に、私ひとりの望みはなかった。',
+      st2: '別れたあとに出た、友人の結婚式。スピーチの「ひとりの時間が人を育てる」という一言が、私に向けた言葉ではないのに、ずっと残っている。',
+      st3: '新しい部屋を探すこと。理由は「まだ気持ちの整理がつかない」。でも本当は、彼が戻ってくるのを待っているだけかもしれない。',
+      st4: '学生時代からの友人。くれたのは旅行のガイドブックと「行きたかったところ、全部行きな」という言葉。まだ開いていない。',
+      st5: '二人の部屋の鍵を返した日。「彼女」という呼び名を後に残した。',
+      st6: 'ひとりの夜は、誰かで埋めようとするほど長くなる。',
+      st7: '二人でよく行った店の前を通ること。そこには、選ばれなかった私がいる気がする。',
+      st8: '「この人と一緒なら大丈夫」と、自分の人生を人に預けていた私。',
+      st9: '知恵。ひとりでいることと、さみしいことは同じではない。',
+      st9d: '去っていった彼。あるいは、「愛されなければ価値がない」という思い込み。',
+      st10: '夜中に目に入る彼のSNSと、「連絡してみようか」という声。',
+      st11: '彼の好みに合わせて選んできた服や言葉。最後は、自分の「好き」を信じたい。',
+      st12: '同じように、ひとりの部屋で泣いている友だちに。',
+      ret1: 'ひとりで出かけた旅先の、誰にも合わせなくていい朝。',
+      ret2: '誰かに選ばれなくても、私は私を選べる。',
+      ret3: 'ひとりで食事をすること。',
+      ar_hero: '人に合わせすぎて、自分の望みを言えない英雄。',
+      arn_mentor: '学生時代からの友人',
+
+      arm_mentor: '別れた次の週末、学生時代によく通った喫茶店で、二人きりで',
+      ar_mentor: '受け取ったのは「行きたかったところ、全部行きな」という言葉。ただ一つ伝えるなら、「ひとりの時間は、さみしさだけじゃない」。',
+      ar_guardian: '「早く次の人を」と言う母。でも一番引き止めているのは、ひとりの自分を認められない私。私も、妹の新しい恋の前に立っていないか。',
+      ar_herald: '友人の結婚式のスピーチに乗ってきた。いま私は、後輩にひとり旅の話を運んでいる。',
+      arn_shadow: '別れてすぐ、新しい恋人を見つけた彼',
+
+      arm_shadow: '別れて一か月後、共通の友人の結婚式で、友人たちと一緒に',
+      ar_shadow: '嫌いなのは、何もなかったようにふるまえるから。私は、終わったことをいつまでも考えてしまう。向こうは、ひとりでいられる私を見ているのかもしれない。',
+      ar_shifter: '話を聞いてくれるけれど、彼とも連絡をとっている共通の友人。決めておかないと、何を話していいかわからないから。',
+      arn_ally: '夜中の電話につきあってくれた姉',
+
+      arm_ally: '別れた夜、午前二時の電話で',
+      ar_ally: '好きなのは、黙って最後まで聞いてくれるところ。二人とも、強がるのが下手だ。姉は、私を「やっと泣けた妹」と見ているらしい。',
+      ar_trickster: '「七年ぶりの独身、おめでとう」とケーキを買ってきた友人。泣きはらした自分の顔を、少し笑えるようになった。',
+      absence: '変身者がまだいない。彼を「悪い人」と決めてしまい、それ以上見ないようにしているのかもしれない。',
+      nextWho: 'ひとり暮らしを楽しんでいる、職場の先輩',
+      keyword: '本当は、私も去りたかった',
+      remember: '夜中の電話に、いつでも出る人として。',
+
+      scene: '彼が荷物を取りに来た日曜の午後。二人で黙って、本を段ボールに分けた。彼が置いていったマグカップを、洗って、棚の奥にしまった。悲しいより、静かだった。',
+      image: '鍵を返した日の、からっぽの玄関',
+    },
+    restart: {
+      label: '失意の退職から起業',
+      journey: '部署ごと切られて会社を去り、自分で小さな会社を起こす旅',
+      name: 'タカシ',
+      st1: '二十五年勤めた機械メーカー。腕には自信があったが、行き先はいつも会社の都合で決まっていた。',
+      st2: '取引先の工場長がこぼした「直せる人がいなくて困っている」という愚痴。私に言ったわけではないのに、耳から離れなかった。',
+      st3: '会社を起こすこと。理由は「もう若くないし、失敗したら家族に申し訳ない」。でも本当は、もう一度負けるのがこわいだけかもしれない。',
+      st4: '昔の取引先の工場長。くれたのは「あんたになら頼みたい」という一言と、最初の小さな仕事。まだ請求書も出せていない。',
+      st5: '会社の登記をした日。「元〇〇社の人間」という言い訳を捨てた。',
+      st6: '腕があっても、頼まれなければ仕事にならない。',
+      st7: '銀行での融資の面談。そこには「会社を追われた男」と見られる自分がいる気がする。',
+      st8: '「会社に必要とされている」ことが自分の価値だという思い込み。退職の日に、それは一度死んだ。',
+      st9: '知恵。肩書きがなくても、直した機械が自分の名刺になる。',
+      st9d: '私を切った会社。あるいは、負けた自分を許せない気持ち。',
+      st10: '月末の支払いと、「また会社員に戻ったほうが楽だ」という声。',
+      st11: '会社時代の「上の決裁を待つ」癖。最後は、自分で決めて自分で責任をとりたい。',
+      st12: '同じように会社を追われて、立ちすくんでいる元同僚たちに。',
+      ret1: '油にまみれて、夜遅くまで機械と向き合っている工場の片隅。',
+      ret2: '失ったものの中から、まだ使える部品を拾えばいい。',
+      ret3: '「負けた」と人に言うこと。',
+      ar_hero: 'プライドが高く、助けを求めるのがいつも遅すぎる英雄。',
+      arn_mentor: '昔の取引先の工場長',
+
+      arm_mentor: '入社五年目、はじめて任された取引先の工場で、上司と一緒に',
+      ar_mentor: '受け取ったのは「腕は裏切らない」という言葉。ただ一つ伝えるなら、「会社がなくなっても、腕は残る」。',
+      ar_guardian: '「せめてどこかに再就職を」と言う妻。でも一番引き止めているのは、もう一度失敗するのがこわい自分。私も、息子の夢の前に立っていないか。',
+      ar_herald: '工場長の愚痴に乗ってきた。いま私は、元同僚たちに「辞めても道はある」という話を運んでいる。',
+      arn_shadow: '私を切った元上司',
+
+      arm_shadow: '五十歳の春、人事部の小さな会議室で、ひとりで',
+      ar_shadow: '嫌いなのは、会社の論理だけで人を測るから。いまの私は、顔の見える相手としか仕事をしない。向こうは、会社の外に出た私を、どこかでうらやんでいるのかもしれない。',
+      ar_shifter: '出資を申し出てくれた元同期。ありがたいが、腹の内が読めない。二度と裏切られたくないから、早く決めてしまいたい。',
+      arn_ally: '帳簿を引き受けてくれた妻',
+
+      arm_ally: '起業を決めた夜、台所で',
+      ar_ally: '好きなのは、私の楽観にブレーキをかけてくれるところ。二人とも、口より先に手が動く。妻は、私を「やっと自分の顔で働きはじめた人」と見ているらしい。',
+      ar_trickster: '「社長って呼んでいい？」と笑う息子。追い出された自分を、少し笑えるようになった。',
+      absence: '師がまだいない。一人で何とかしようとして、本当はまだ召命の拒否にいるのかもしれない。',
+      nextWho: '十年前に独立して、町工場を続けている先輩',
+      keyword: '本当は、悔しかった',
+      remember: '若い職人に、腕を渡した人として。',
+
+      scene: '最後の出社の日、ロッカーを空にして、工具箱だけ持って会社の門を出た。駐車場で妻が待っていた。「お疲れさま」の一言で、はじめて悔しくて泣いた。',
+      image: '退職の日、ロッカーに残した作業着',
+    },
+    retire60: {
+      label: '退職・60歳',
+      journey: '六十歳で定年を迎え、会社の外で生き直す旅',
+      name: 'シゲル',
+      st1: '三十八年通った会社。朝の電車も、昼の定食も決まっていた。安心だったが、自分で選んだ一日はなかった。',
+      st2: '退職の挨拶で、若い同僚が言った「これからが楽しみですね」。社交辞令なのに、ずっと残っている。',
+      st3: '地域の集まりに顔を出すこと。理由は「疲れているから」。でも本当は、肩書きなしで名乗るのがこわい。',
+      st4: '先に定年を迎えた先輩。くれたのは古い木工の道具。物置にしまったままだ。',
+      st5: '最後の出社日、社員証を返したとき。「部長」と呼ばれる自分を後に残した。',
+      st6: '会社の外では、誰も自分の経歴を知らないし、気にもしない。',
+      st7: '妻と一日じゅう家で過ごすこと。そこには「居場所のない自分」がいる気がする。',
+      st8: '「仕事をしている自分こそが自分だ」という思い込み。退職して三か月目に、それが死んだ。',
+      st9: '愛。妻と、ようやく向き合って話せるようになった。',
+      st9d: '仕事一筋だった父。あるいは「男は働いてこそ」という、父から受け継いだ物差し。',
+      st10: '再雇用の誘いと、「まだ現役でいたい」という声。',
+      st11: '会社で磨いた段取りと仕切りの癖。最後は、人の話をただ聞くことを信じたい。',
+      st12: '定年を前に不安を抱えている、かつての部下たちに。',
+      ret1: '木工教室で、時間を忘れて木を削っている午後。',
+      ret2: '肩書きがなくても、人は手と言葉でつながれる。',
+      ret3: '何者でもない時間。',
+      ar_hero: '弱音を吐けず、何でも仕切りたがる英雄。',
+      arn_mentor: '先に定年を迎えた先輩',
+
+      arm_mentor: '五十五歳のとき、その先輩の送別会で、同期と一緒に',
+      ar_mentor: '受け取ったのは「会社の外に友だちをつくれ」という言葉。ただ一つ伝えるなら、「肩書きがなくても、人は会ってくれる」。',
+      ar_guardian: '「家でゆっくりすればいい」と言う妻。でも一番引き止めているのは、新しい場所で一年生になる恥ずかしさ。私も、娘の転職の前に立っていないか。',
+      ar_herald: '若い同僚の一言に乗ってきた。いま私は、後輩たちに定年後の話を運んでいる。',
+      arn_shadow: '退職してもなお、昔の肩書きを自慢する元同僚',
+
+      arm_shadow: '定年後はじめての同期会で、昔の部下たちと一緒に',
+      ar_shadow: '嫌いなのは、昔の話ばかりするから。私は、これからの話がしたい。向こうは、肩書きを手放した私をうらやんでいるのかもしれない。',
+      ar_shifter: '頼りになるが、口うるさくもある町内会の世話役。決めておかないと、どう付き合えばいいかわからないから。',
+      arn_ally: '木工教室で隣の作業台を使う人',
+
+      arm_ally: '六十歳の秋、市の木工教室の初日に。妻にすすめられて',
+      ar_ally: '好きなのは、一度も肩書きを聞いてこないところ。二人とも、六十を過ぎてから道具を握った。向こうは、私を「手は遅いが、丁寧な人」と見ているらしい。',
+      ar_trickster: '「おじいちゃん、また木くずだらけ」と笑う孫。肩書きのない自分を、ようやく笑えるようになった。',
+      absence: '伝令がまだ見えない。次の旅の知らせが来ているのに、聞き流しているのかもしれない。',
+      nextWho: '定年後に地域の活動を始めた、近所の先輩',
+      keyword: '本当は、ずっと休みたかった',
+      remember: '六十を過ぎてから、たくさんの友だちをつくった人として。',
+
+      scene: '定年の翌朝、いつもの六時に目が覚めた。行く場所がない。妻が淹れたお茶を縁側で飲みながら、外の音を聞いた。さみしさと、ほっとした気持ちが半分ずつだった。',
+      image: '最後の出社日に返した、社員証の重さ',
+    },
+  };
+
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+  state.qa = state.qa || {};
+  state.ny = state.ny || {};
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const val = s => (s ?? '').toString().trim();
+  const br = s => esc(s).replace(/\n/g, '<br>');
+  const flat = s => s.replace(/\n/g, '');
+  const ans = k => val(state.qa[k]);
+
+  const qCard = ({ k, label, q, hint, now, extra = '' }) => `
+    <div class="q${now ? ' now' : ''}" data-qcard>
+      <div class="qn"><span class="no"></span><span>${esc(label)}</span>${now ? '<span class="tag">いまの段階</span>' : ''}<span class="ok"></span></div>
+      <p class="qt">${br(q)}</p>
+      ${hint ? `<p class="qh">${esc(hint)}</p>` : ''}
+      <p class="qx" data-ex="${k}"></p>
+      <textarea data-q="${k}" rows="2">${esc(state.qa[k] || '')}</textarea>
+      ${extra}
+    </div>`;
+
+  // ---------- level（初級＝三つの段階／中級＝十二の段階／上級＝十二の段階と深層） ----------
+  const LEVELS = ['basic', 'mid', 'adv'];
+  if (!LEVELS.includes(state.level)) state.level = 'basic';
+  const level = () => state.level;
+  // 初級の問いは、各段階の入口・底・出口にあたる本の問いを一つずつ（段階1・8・12）
+  const ACT_INFO = [
+    null,
+    { n: '分離', sub: '日常を離れる', st: 1, h: 'いつもの場所に、何かが足りない。知らせが届き、迷いながら、出ていこうとしている。' },
+    { n: 'イニシエーション', sub: '試練をくぐる', st: 8, h: '新しい世界で試されている。何かが壊れ、何かを手にしつつある。' },
+    { n: '帰還', sub: '宝を持ち帰る', st: 12, h: '得たものを日常に持ち帰ろうとしている。誰かに手渡しはじめている。' },
+  ];
+  const BASIC_ARCH = ['mentor', 'ally', 'shadow'];
+  const archOn = k => level() !== 'basic' || BASIC_ARCH.includes(k);
+  const actNumOf = i => ACTS.findIndex(a => i >= a.from && i <= a.to) + 1;
+  if (state.stage && !state.act) state.act = actNumOf(state.stage);
+  const hasPos = () => level() === 'basic' ? !!state.act : !!state.stage;
+  const betweenOn = () => level() === 'adv' && !!state.between && state.stage < 12;
+
+  // ---------- stage picker ----------
+  const stageCard = i => `<label class="stage"><input type="radio" name="stage" value="${i}" data-k="stage"${state.stage === i ? ' checked' : ''}>
+        <span class="card"><b><i>${i}</i>${STAGES[i].n}</b><small>${STAGES[i].h}</small></span></label>`;
+  const actCard = i => `<label class="stage"><input type="radio" name="act" value="${i}" data-k="act"${state.act === i ? ' checked' : ''}>
+        <span class="card"><b><i>${['', '一', '二', '三'][i]}</i>${ACT_INFO[i].n}　${ACT_INFO[i].sub}</b><small>${ACT_INFO[i].h}</small></span></label>`;
+  const stagesOf = A => { let c = ''; for (let i = A.from; i <= A.to; i++) c += stageCard(i); return c; };
+  function renderPicker() {
+    const L = level();
+    let html;
+    if (L === 'adv') {
+      html = ACTS.map(A => `<div class="act"><h3>${A.name}</h3><div class="stages">${stagesOf(A)}</div></div>`).join('');
+    } else {
+      html = `<div class="stages acts">${[1, 2, 3].map(actCard).join('')}</div>`;
+      if (L === 'mid') {
+        html += state.act
+          ? `<p class="sub-q">${ACT_INFO[state.act].n}の中では、いまどこにいるか。</p><div class="act"><div class="stages">${stagesOf(ACTS[state.act - 1])}</div></div>`
+          : '<p class="sub-q dim">まず三つのうち一つを選ぶと、その中の段階が出ます。</p>';
+      }
+    }
+    $('#stagePicker').innerHTML = html;
+    $('#betweenLbl').hidden = L !== 'adv';
+  }
+  renderPicker();
+
+  // ---------- stage questions (通ってきた段階まで) ----------
+  function stageItems() {
+    const L = level();
+    if (L === 'basic') {
+      const items = [];
+      for (let a = 1; a <= (state.act || 0); a++) {
+        const n = ACT_INFO[a].st;
+        items.push({ k: 'st' + n, group: `${ACT_INFO[a].n}　${ACT_INFO[a].sub}`, label: `段階${n}「${STAGES[n].n}」の問い`,
+                     q: STAGES[n].q, hint: `ルークの場合：${STAGES[n].luke}`, now: a === state.act });
+      }
+      return items;
+    }
+    const s = state.stage;
+    if (!s) return [];
+    const last = betweenOn() ? s + 1 : s;
+    const items = [];
+    for (let i = 1; i <= last; i++) {
+      items.push({ k: 'st' + i, group: actOf(i), label: `段階${i}　${STAGES[i].n}`, q: STAGES[i].q,
+                   hint: `ルークの場合：${STAGES[i].luke}`, now: i === s || (betweenOn() && i === s + 1) });
+      if (i === 9 && L === 'adv') items.push({ ...FATHER, group: actOf(9), now: false });
+    }
+    if (s >= 10 && L === 'adv') RETURN.forEach(r => items.push({ k: r.k, group: '深層　帰還の拒絶、二つの世界の導師、生きる自由', label: '帰還の深層', q: r.q, now: false }));
+    return items;
+  }
+  function renderStageQs() {
+    const items = stageItems();
+    let html = '', g = '';
+    items.forEach(it => {
+      if (it.group !== g) { g = it.group; html += `<p class="group">${esc(g)}</p>`; }
+      html += qCard(it);
+    });
+    $('#stageQs').innerHTML = html || '<p class="empty">二で現在地を選ぶと、ここに問いが出ます。</p>';
+    renderEx();
+  }
+
+  // ---------- examples ----------
+  const persona = () => EX[state.ex] ? state.ex : EX_ORDER[0];
+  function renderEx() {
+    const p = persona(), E = EX[p];
+    $$('[data-persona-bar]').forEach(bar => {
+      bar.innerHTML = '答えの例：' + EX_ORDER.map(k =>
+        `<button type="button" data-persona="${k}" aria-pressed="${k === p}">${EX[k].label}</button>`).join('');
+    });
+    $$('[data-ex]').forEach(el => {
+      const t = E[el.dataset.ex];
+      el.hidden = !t;
+      el.innerHTML = t ? `<span>例（${E.label}）</span>${esc(t)}` : '';
+    });
+    $$('[data-exph]').forEach(el => { const t = E[el.dataset.exph]; el.placeholder = t ? `例：${t}` : ''; });
+  }
+  // ---------- ワーク／解説のタブ ----------
+  function showPanel(p, scroll) {
+    const g = p === 'guide';
+    $('#panel-guide').hidden = !g;
+    $('#panel-work').hidden = g;
+    $$('[data-panel]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.panel === p)));
+    try { history.replaceState(null, '', g ? '#guide' : location.href.split('#')[0]); } catch (e) { /* file: などで失敗しても表示は切り替わる */ }
+    if (scroll) window.scrollTo({ top: Math.max(0, $('#mainTabs').getBoundingClientRect().top + window.scrollY - 8), behavior: 'instant' });
+  }
+  $$('[data-panel]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.panel, false)));
+  $$('[data-panel-go]').forEach(b => b.addEventListener('click', () => showPanel(b.dataset.panelGo, true)));
+  if (location.hash === '#guide') showPanel('guide', false);
+
+  // ---------- story tabs (解説タブの表) ----------
+  function showStory(id) {
+    if (!$(`[data-story="${id}"]`)) id = 'sw';
+    $$('[data-story]').forEach(el => { el.hidden = el.dataset.story !== id; });
+    $$('[data-story-tab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.storyTab === id)));
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-story-tab]');
+    if (!b) return;
+    state.story = b.dataset.storyTab;
+    save();
+    showStory(state.story);
+  });
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-persona]');
+    if (!b) return;
+    state.ex = b.dataset.persona;
+    save();
+    renderEx();
+  });
+
+  // ---------- archetype questions ----------
+  // 師・影・仲間は「名前」と「考察」に分ける
+  const nyBox = a => `<label class="check"><input type="checkbox" data-ny="${a.k}"> ${a.ny || 'まだ出会っていない・見えていない'}</label>`;
+  // 一人目は arn_mentor / ar_mentor、二人目からは arn_mentor_2 / ar_mentor_2 …
+  const KANJI = ['一', '二', '三', '四', '五'];
+  const MAX_PEOPLE = 5;
+  if (!state.pc || typeof state.pc !== 'object') state.pc = {};
+  if (!state.star || typeof state.star !== 'object') state.star = {};
+  const pKey = (pre, k, i) => i ? `${pre}_${k}_${i + 1}` : `${pre}_${k}`;
+  const pCount = k => Math.min(MAX_PEOPLE, Math.max(1, state.pc[k] || 1));
+  const people = k => {
+    const r = [];
+    for (let i = 0; i < pCount(k); i++) {
+      const name = ans(pKey('arn', k, i)), meet = ans(pKey('arm', k, i)), think = ans(pKey('ar', k, i));
+      if (name || meet || think) r.push({ name, meet, think, star: pCount(k) > 1 && state.star[k] === i });
+    }
+    return r;
+  };
+  function personsHtml(a) {
+    const n = pCount(a.k);
+    let h = '';
+    for (let i = 0; i < n; i++) {
+      const nk = pKey('arn', a.k, i), mk = pKey('arm', a.k, i), tk = pKey('ar', a.k, i);
+      h += `<div class="person">
+        <span class="sub">${n > 1 ? `${KANJI[i]}人目の名前` : '名前'}<span class="p-tools">${n > 1 ? `<button type="button" class="star-person" data-star="${a.k}" data-i="${i}" aria-pressed="${state.star[a.k] === i}">★ いちばん大きい一人</button>` : ''}${i ? `<button type="button" class="del-person" data-del="${a.k}" data-i="${i}">この人を消す</button>` : ''}</span></span>
+        <input type="text" data-q="${nk}"${i ? '' : ` data-exph="${nk}"`} value="${esc(state.qa[nk] || '')}">
+        <span class="sub">出会った場面（いつ・どこで・誰と一緒に）</span>
+        ${i ? '' : '<p class="qh tight">前から知っている人なら、その役として現れた場面を。覚えていなければ空欄で。</p>'}
+        <input type="text" data-q="${mk}"${i ? '' : ` data-exph="${mk}"`} value="${esc(state.qa[mk] || '')}">
+        <span class="sub">考察（書けるなら）</span>
+        ${i ? '' : `<ul class="think">${a.split.think.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="qx" data-ex="${tk}"></p>`}
+        <textarea data-q="${tk}" rows="3"${i ? ' placeholder="考察の問いは、一人目と同じです"' : ''}>${esc(state.qa[tk] || '')}</textarea>
+      </div>`;
+    }
+    return h + (n < MAX_PEOPLE ? `<button type="button" class="add-person" data-add="${a.k}">＋ もう一人書く</button>` : '');
+  }
+  const splitCard = a => `
+    <div class="q" data-qcard data-arch="${a.k}">
+      <div class="qn"><span class="no"></span><span>${esc(a.n)}（${a.en}）</span><span class="ok"></span></div>
+      <p class="qt">${esc(a.split.who)}</p>
+      <p class="qh">${esc(a.h)}　スター・ウォーズでは：${esc(a.sw)}　五人まで書けます。二人以上なら、いちばん大きい一人に★を。</p>
+      <div data-persons="${a.k}">${personsHtml(a)}</div>
+      ${nyBox(a)}
+    </div>`;
+  function renderPersons(k) {
+    $(`[data-persons="${k}"]`).innerHTML = personsHtml(ARCH.find(x => x.k === k));
+    renderEx();
+    requestAnimationFrame(growAll);
+  }
+  document.addEventListener('click', e => {
+    const add = e.target.closest('[data-add]'), del = e.target.closest('[data-del]'), star = e.target.closest('[data-star]');
+    if (!add && !del && !star) return;
+    if (star) {
+      const k = star.dataset.star, i = Number(star.dataset.i);
+      if (state.star[k] === i) delete state.star[k]; else state.star[k] = i;
+      renderPersons(k);
+    } else if (add) {
+      const k = add.dataset.add;
+      state.pc[k] = Math.min(MAX_PEOPLE, pCount(k) + 1);
+      renderPersons(k);
+      const inp = $(`[data-q="${pKey('arn', k, pCount(k) - 1)}"]`);
+      if (inp) inp.focus();
+    } else {
+      const k = del.dataset.del, i = Number(del.dataset.i), n = pCount(k);
+      const PRE = ['arn', 'arm', 'ar'];
+      if (PRE.some(pre => ans(pKey(pre, k, i))) && !confirm(`${KANJI[i]}人目の答えを消しますか？`)) return;
+      for (let j = i; j < n - 1; j++) PRE.forEach(pre => { state.qa[pKey(pre, k, j)] = state.qa[pKey(pre, k, j + 1)] || ''; });
+      PRE.forEach(pre => { delete state.qa[pKey(pre, k, n - 1)]; });
+      if (state.star[k] === i) delete state.star[k]; else if (state.star[k] > i) state.star[k]--;
+      state.pc[k] = n - 1;
+      renderPersons(k);
+    }
+    save();
+    render();
+  });
+  $('#archQs').innerHTML = ARCH.map(a => a.split ? splitCard(a) : qCard({
+    k: 'ar_' + a.k, label: `${a.n}（${a.en}）`, q: a.q,
+    hint: `${a.h}　スター・ウォーズでは：${a.sw}`,
+    extra: nyBox(a),
+  }).replace('data-qcard>', `data-qcard data-arch="${a.k}">`)).join('');
+
+  $('#nextRole').innerHTML = '<option value="">（役を選ぶ）</option>' + ARCH.map(a => `<option value="${a.k}">${a.n}</option>`).join('');
+
+  // ---------- progress nav ----------
+  const STEPS = [
+    ['level', 'コース'], ['s1', '一 旅'], ['s2', '二 現在地'], ['s3', '三 旅の問い'], ['s4', '四 人の問い'],
+    ['s5', '五 最後の問い'], ['s6', '六 注文'], ['map', '地図'], ['prompt', '依頼文'],
+  ];
+  $('#progress').innerHTML = STEPS.map(([id, t]) => `<a href="#${id}" data-p="${id}">${t}</a>`).join('') + '<span class="count" id="count"></span>';
+
+  // ---------- load values ----------
+  $$('[data-k]').forEach(el => {
+    const k = el.dataset.k, v = state[k];
+    if (el.type === 'radio') el.checked = String(v) === el.value;
+    else if (el.type === 'checkbox') el.checked = !!v;
+    else if (v !== undefined) el.value = v;
+  });
+  $$('[data-ny]').forEach(el => { el.checked = !!state.ny[el.dataset.ny]; });
+  if (val(state.image) || val(state.free1) || val(state.free2) || val(state.free3) || val(state.keyword)) $('#deeper').open = true;
+
+  // ---------- events ----------
+  let saveTimer;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        const t = new Date();
+        $('#saved').textContent = `　（${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')} に自動保存）`;
+      } catch (e) {}
+    }, 300);
+  }
+  const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
+  const growAll = () => $$('textarea:not(.prompt-out)').forEach(grow);
+
+  document.addEventListener('input', onChange);
+  document.addEventListener('change', onChange);
+  function onChange(e) {
+    const el = e.target;
+    if (el.dataset.k) {
+      const k = el.dataset.k;
+      if (el.type === 'radio') { if (el.checked) state[k] = /^\d+$/.test(el.value) ? Number(el.value) : el.value; }
+      else if (el.type === 'checkbox') state[k] = el.checked;
+      else state[k] = el.value;
+      if (k === 'stage') state.act = actNumOf(state.stage);
+      if (k === 'act' && state.stage && actNumOf(state.stage) !== state.act) delete state.stage;
+      if (['level', 'act', 'stage', 'between'].includes(k)) { renderPicker(); renderStageQs(); requestAnimationFrame(growAll); }
+    } else if (el.dataset.q) {
+      state.qa[el.dataset.q] = el.value;
+    } else if (el.dataset.ny) {
+      state.ny[el.dataset.ny] = el.checked;
+    } else return;
+    if (el.tagName === 'TEXTAREA') grow(el);
+    save();
+    render();
+  }
+
+  // ---------- derived ----------
+  const notYet = () => ARCH.filter(a => archOn(a.k) && state.ny[a.k]);
+  const archAns = k => ARCH.find(a => a.k === k).split ? people(k).length > 0 : !!ans('ar_' + k);
+
+  function stageLabel() {
+    if (level() === 'basic') return state.act ? `${ACT_INFO[state.act].n}「${ACT_INFO[state.act].sub}」` : '';
+    const s = state.stage;
+    if (!s) return '';
+    if (betweenOn()) return `${s}「${STAGES[s].n}」と${s + 1}「${STAGES[s + 1].n}」のあいだ`;
+    return `${s}「${STAGES[s].n}」`;
+  }
+
+  function cardDone(card) {
+    return $$('input[type=text], textarea', card).some(x => val(x.value)) ||
+           $$('input[type=radio]', card).some(x => x.checked) ||
+           $$('input[data-ny]', card).some(x => x.checked) ||
+           $$('select', card).some(x => x.value);
+  }
+
+  function stepDone(id) {
+    const s = state;
+    switch (id) {
+      case 'level': return true;
+      case 's1': return !!val(s.journey);
+      case 's2': return hasPos();
+      case 's3': return stageItems().some(it => ans(it.k)) || !!val(s.scene);
+      case 's4': return ARCH.filter(a => archOn(a.k) && (archAns(a.k) || s.ny[a.k])).length >= (level() === 'basic' ? 2 : 3);
+      case 's5': return !!((level() !== 'basic' && s.nextRole) || val(s.remember));
+      case 's6': return true;
+      case 'map': return hasPos() && !!val(s.journey);
+      case 'prompt': return false;
+    }
+  }
+
+  // ---------- render ----------
+  function render() {
+    $$('#progress a').forEach(a => a.classList.toggle('done', stepDone(a.dataset.p)));
+
+    // level-dependent parts
+    const L = level();
+    $$('[data-arch]').forEach(el => { el.hidden = !archOn(el.dataset.arch); });
+    $('#nextQ').hidden = L === 'basic';
+    $('#deeper').hidden = L !== 'adv';
+    $('#storyOpts').hidden = fmt() === 'mirror';
+    $('#remakeOpt').hidden = fmt() !== 'remake';
+    $('#mythSrcOpt').hidden = fmt() !== 'mirror';
+    $('#remakeCustomWrap').hidden = remakeKey() !== 'custom';
+    $('#archNote').textContent = L === 'basic' ? '初級では、師・仲間・影の三つの役から始めます。' : '';
+
+    // absence
+    const ny = notYet();
+    $('#absenceQ').hidden = L !== 'adv' || !ny.length;
+    $('#absenceHints').innerHTML = ny.map(a => {
+      const [where, why] = ABSENCE[a.k];
+      return `<p><b>${a.n}がまだ</b>　→ ${where}。${why}</p>`;
+    }).join('');
+    $$('[data-arch]').forEach(el => el.classList.toggle('notyet', !!state.ny[el.dataset.arch]));
+    $('#nextHint').textContent = ny.length ? `「まだ」に印をつけた役：${ny.map(a => a.n).join('、')}` : '';
+
+    // numbering + done marks
+    let n = 0, done = 0;
+    $$('[data-qcard]').forEach(card => {
+      if (card.hidden) return;
+      n++;
+      $('.no', card).textContent = `問${n}`;
+      const d = cardDone(card);
+      card.classList.toggle('done', d);
+      if (d) done++;
+    });
+    $('#count').textContent = `答えた問い ${done}／${n}`;
+
+    renderMap();
+    $('#promptOut').value = buildPrompt();
+  }
+
+  function renderMap() {
+    const R = 118, svg = $('#mapSvg');
+    let g = `<circle class="ring" r="${R}" fill="none" stroke="#c9a96a" stroke-width="1.2"/>`;
+    for (let i = 1; i <= 12; i++) {
+      const ang = (-90 + (i - 1) * 30) * Math.PI / 180;
+      const c = Math.cos(ang), s = Math.sin(ang);
+      g += `<line class="ring" x1="${(R - 9) * c}" y1="${(R - 9) * s}" x2="${(R + 9) * c}" y2="${(R + 9) * s}" stroke="#c9a96a" stroke-width="1.2"/>`;
+      const lr = R + 26;
+      const lit = level() === 'basic' ? (state.act && actNumOf(i) === state.act) : state.stage === i;
+      g += `<text x="${lr * c}" y="${lr * s}" fill="${lit ? '#f6e7b0' : '#8b8676'}" font-size="11" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif">${i}</text>`;
+    }
+    if (hasPos()) {
+      const pos = level() === 'basic' ? [0, 3, 7.5, 11][state.act] : state.stage + (betweenOn() ? 0.5 : 0);
+      const ang = (-90 + (pos - 1) * 30) * Math.PI / 180;
+      const x = R * Math.cos(ang), y = R * Math.sin(ang);
+      g += `<defs><radialGradient id="glow"><stop offset="0" stop-color="#f6e7b0" stop-opacity=".75"/><stop offset="1" stop-color="#f6e7b0" stop-opacity="0"/></radialGradient></defs>
+            <circle cx="${x}" cy="${y}" r="26" fill="url(#glow)"/>
+            <circle cx="${x}" cy="${y}" r="7.5" fill="#f6e7b0"/>`;
+    }
+    svg.innerHTML = g;
+
+    $('#mapWho').textContent = val(state.name) ? `${val(state.name)}の旅` : 'あなたの旅';
+    $('#mapJourney').textContent = val(state.journey) || '（一で旅を選ぶと、ここに入ります）';
+    $('#mapHere').innerHTML = hasPos() ? `現在地：<b>${esc(stageLabel())}</b>` : '二で現在地を選ぶと、光が灯ります。';
+    $('#mapHereSub').textContent = val(state.remember) ? `覚えられたいこと：「${val(state.remember)}」` : '';
+
+    $('#mapRoles').innerHTML = ARCH.filter(a => archOn(a.k)).map(a => {
+      const np = a.split ? people(a.k).length : 0;
+      const cls = state.ny[a.k] ? 'notyet' : (archAns(a.k) ? 'met' : '');
+      const word = state.ny[a.k] ? 'まだ' : (archAns(a.k) ? (np > 1 ? `${np}人` : '答えた') : '—');
+      return `<div class="role ${cls}"><b>${a.n}</b>${word}</div>`;
+    }).join('');
+  }
+
+  // ---------- prompt ----------
+  const FORMATS = ['mirror', 'fiction', 'remake'];
+  const fmt = () => FORMATS.includes(state.format) ? state.format : 'mirror';   // 前の版の値（神話・読み解きなど）は鏡に
+  const REMAKE = { sw: '『スター・ウォーズ』', sen: '『千と千尋の神隠し』', oz: '『オズの魔法使い』', hp: '『ハリー・ポッター』' };
+  const remakeKey = () => (REMAKE[state.remake] || state.remake === 'custom') ? state.remake : (REMAKE[state.story] ? state.story : 'sw');
+  const remakeTitle = () => {
+    if (remakeKey() !== 'custom') return REMAKE[remakeKey()];
+    const t = val(state.remakeCustom).replace(/^[『「]+|[』」]+$/g, '');
+    return t ? `『${t}』` : '（書き直す物語の名前）';
+  };
+  function buildPrompt() {
+    const s = state, L = [];
+    const len = s.length || '1500';
+    const style = s.style || 'おまかせ（いちばん面白くなる書き方で）';
+    const styleLine = style.startsWith('おまかせ') ? '任せる。物語がいちばん面白くなる書き方で。' : style;
+    const format = fmt(), title = remakeTitle();
+    const twist = format !== 'mirror';
+
+    L.push(twist
+      ? 'あなたは、腕のいい物語作家です。読む人を最後の一行まで連れていく、面白い物語を書くのがあなたの仕事です。ジョーゼフ・キャンベルの「英雄の旅」と、クリストファー・ボグラーが整理した八つのアーキタイプ（英雄・師・境界の守護者・伝令・影・変身者・仲間・トリックスター）にも通じています。'
+      : 'あなたは、ジョーゼフ・キャンベル（『神話の力』）の「英雄の旅」と、クリストファー・ボグラーが整理した八つのアーキタイプ（英雄・師・境界の守護者・伝令・影・変身者・仲間・トリックスター）に通じた、率直な聞き手です。');
+    L.push('以下は、私が「あなたの物語をつくるワークシート」の問いに答えた記録です。' + {
+      mirror: 'これをもとに、私を映す「鏡」を日本語で書いてください。私の自己認識は、間違っているかもしれません。ほめるためではなく、映すために書いてください。',
+      fiction: 'これは、物語の種です。この中から、あなたが面白いと思うものを一つか二つ拾って、まったく別の世界の物語（フィクション）を日本語で書いてください。どんな物語にするかは、あなたが決めてください。物語のあとに「着想のもと」を付けてください。',
+      remake: `これは、物語の種です。この中から、あなたが面白いと思うものを一つか二つ拾って、${title}の世界を借りた新しい物語を日本語で書いてください。どんな物語にするかは、あなたが決めてください。物語のあとに「着想のもと」を付けてください。`,
+    }[format]);
+    L.push('');
+
+    if (!twist) {
+      const anyArch = ARCH.some(a => archOn(a.k) && archAns(a.k));
+      const heads = [
+        '神話と物語にたとえると：あなたを神話の神や英雄に、そして物語の登場人物にたとえると誰か（書き方は下の「たとえの書き方」）。',
+        'あなたが語る自分：私が自分をどう見ているかを、私の言葉に沿って三行で。',
+        '記録が映すあなた：私の自己像と記録が食い違うところ、私が書いたのに重く見ていないものを、二〜三点。',
+      ];
+      if (anyArch || notYet().length) {
+        heads.push('役の読み替え：私がある役に置いた人が、別の役も演じていないか。'
+          + (notYet().length ? '「まだ出会っていない」とした役を、もう誰かが演じていないか。' : '私が気づいていない役を、誰かが演じていないか。'));
+      }
+      heads.push(`神話の力から：いまの段階${hasPos() ? `（${stageLabel()}）` : ''}で、神話の英雄たちに何が起きるか。それが私にとって何を意味しうるか。`);
+      heads.push('アドバイス：次のひと月でできる、小さなことを二〜三つ。');
+      heads.push('あなたへの問い：一つだけ。');
+      L.push('## 鏡の書き方');
+      L.push('- 私に「あなた」と語りかける、です・ます調。全体で1,800字ほど。');
+      L.push(`- 次の${'一二三四五六七'[heads.length - 1]}つの見出しで書く。`);
+      heads.forEach((h, i) => L.push(`  ${i + 1}. ${h}`));
+      L.push('- 指摘ごとに、根拠にした私の答えを短く引いて、「（根拠：「…」）」と添える。私の答えに根拠のないことは書かない。');
+      L.push('- 断定しない。「〜かもしれません」と、仮説として差し出す。');
+      L.push('- 誰にでも当てはまる助言は書かない。私の記録からしか出てこないことだけを書く。');
+      L.push('- 根拠があれば、耳に痛いことも遠慮せずに書く。お世辞は書かない。');
+      L.push('- キャンベルやボグラーの言葉を引くのは、確かなものだけ。不確かなら、引かずに考え方として書く。');
+      L.push('- 答えが少ないところは、無理に読まない。「ここは記録が少ないので、映せません」と書いてよい。');
+      L.push('');
+      const MYTHSRC = { any: '世界の神話（日本神話も含む）', jp: '日本神話（『古事記』『日本書紀』）', gr: 'ギリシャ神話', no: '北欧神話' };
+      L.push('## たとえの書き方');
+      L.push(`- 神話：${MYTHSRC[s.mythsrc] || MYTHSRC.any}の神や英雄から一人選び、「あなたを神話にたとえると、〇〇（△△神話）です」と書く。`);
+      L.push('- 物語：小説・映画・漫画・昔話など、世界の物語の登場人物から一人選び、「あなたを物語にたとえると、『〇〇』の△△です」と書く。');
+      L.push('- それぞれ、その神や登場人物がどんな存在で、どんな物語を生きたかを、二〜三文で説明する。よく知られた伝承や原作に沿って書き、不確かなことは書かない。');
+      L.push('- なぜそれなのかを、私の答えを根拠に一〜二文で。');
+      L.push('- 似ていないところや、その神・登場人物の弱さや失敗も、一文添える。ほめるためのたとえにしない。');
+      L.push('- 誰にでも当てはまる有名どころより、私の記録にぴったり合うものを選ぶ。');
+      L.push('');
+      L.push('## 共通');
+      L.push('- 病名や性格タイプのような診断はしない。神話や物語へのたとえは、根拠を添えたたとえとして書く。健康・お金・恋愛・合否などの結果は予言しない。');
+      L.push('');
+    }
+
+    if (twist) {
+      L.push('## 物語の書き方');
+      L.push('- 何よりも、読んで面白いこと。私の答えに沿うことより、あなたが書きたい物語を優先する。');
+      L.push('- 私の答えは、物語の種にすぎない。使うのは一つか二つでよい。形を大きく変えても、裏返してもよい。答えにない人物・出来事・結末を、どんどん作ってよい。');
+      L.push('- 主人公は私でなくてよい。私にあたる人物は、脇役でも、敵役でも、名前だけ出てくる人でも、とうにいなくなった人でもよい。');
+      if (format === 'fiction') {
+        L.push('- 時代・世界・ジャンルは任せる（冒険、喜劇、ミステリー、SF、寓話、なんでも）。');
+      } else {
+        L.push(`- ${title}の世界と登場人物を借りる。原作の筋どおりでなくてよい。`);
+        L.push('- 原作の文章やセリフは、そのまま使わない。世界と人物を借りて、文章はすべて新しく書く。');
+      }
+      L.push('- はっきりした葛藤と、思いがけない転回を入れる。笑えるところもあるとよい。');
+      L.push('- 説明しすぎない。テーマや教訓を、登場人物に語らせない。');
+      L.push('- 英雄の旅の型と八つの役は、使えるところだけ使えばよい。型どおりに進めなくてよい。');
+      if (val(s.name)) L.push(`- 私にあたる人物を出すなら、呼び名：${val(s.name)}（その世界にふさわしい名前に変えてもよい）`);
+      L.push(`- 文体：${styleLine}`);
+      L.push(`- 長さ：${Number(len).toLocaleString()}字ほど`);
+      L.push('- 実在の人の名前は、物語の中では使わない。');
+      L.push('- 物語として差し出す。');
+      L.push('');
+    }
+
+    if (twist) {
+      L.push('## 共通');
+      L.push('- 説教・アドバイス・良い悪いの評価はしない。病名や性格タイプのような診断もしない。');
+      L.push('');
+      L.push('## 着想のもと（物語のあとに、物語とは分けて、短く）');
+      L.push('- 物語のどこが、私の答えのどれから生まれたかを、三〜五行で並べる。');
+      L.push('  例：門を守る老兵 ← 師（答え：「昼休みに遊んでくれた先生」）');
+      L.push('- ここでは、実在の人の名前を使ってよい。');
+      L.push('- 最後に、この物語の主人公と私が、どこで似ていて、どこで違うかを一文で。');
+      L.push('');
+      L.push('## 最後に');
+      L.push('私への問いを一つだけ、書き添えてください。');
+      L.push('');
+    }
+    L.push('---');
+    L.push('## 私の記録');
+    L.push('');
+    L.push('### 旅');
+    L.push(val(s.journey) || '（未回答）');
+    L.push('');
+    L.push('### 現在地');
+    L.push(hasPos() ? (level() === 'basic' ? `${stageLabel()}　※分離・イニシエーション・帰還の三つの段階のうち` : stageLabel()) : '（未回答）');
+    L.push('');
+
+    L.push('### 旅の段階の問いと答え');
+    const st = stageItems().filter(it => ans(it.k));
+    if (!st.length) L.push('（未回答）');
+    st.forEach(it => {
+      L.push(`【${it.label}${it.now ? '（いまの段階）' : ''}】`);
+      L.push(`問い：${flat(it.q)}`);
+      L.push(`答え：${ans(it.k)}`);
+      L.push('');
+    });
+    if (!st.length) L.push('');
+
+    if (val(s.scene)) {
+      L.push('### いちばん忘れられない場面（物語の山場）');
+      L.push(val(s.scene));
+      L.push('');
+    }
+
+    L.push('### 旅で出会う人（アーキタイプ）の問いと答え');
+    let any = false;
+    ARCH.filter(a => archOn(a.k)).forEach(a => {
+      const ps = a.split ? people(a.k) : [], v = a.split ? '' : ans('ar_' + a.k), ny = s.ny[a.k];
+      if (!v && !ps.length && !ny) return;
+      any = true;
+      L.push(`【${a.n}】${ny ? `（${a.ny || 'まだ出会っていない・見えていない'}）` : ''}`);
+      if (ps.length) {
+        L.push(`問い：${a.split.who}（考察の問い：${a.split.think.join('')}）`);
+        ps.forEach((p, i) => {
+          L.push(`${ps.length > 1 ? `${KANJI[i]}人目` : '名前'}：${p.name || '（名前は書いていない）'}${p.star ? '　★いちばん大きい一人' : ''}`);
+          if (p.meet) L.push(`出会った場面：${p.meet}`);
+          if (p.think) L.push(`考察：${p.think}`);
+        });
+      } else if (v) { L.push(`問い：${a.q}`); L.push(`答え：${v}`); }
+      L.push('');
+    });
+    if (!any) { L.push('（未回答）'); L.push(''); }
+
+    if (level() === 'adv' && notYet().length && val(s.absence)) {
+      L.push('### まだ出会っていない役から考えた、本当の現在地');
+      L.push(val(s.absence));
+      L.push('');
+    }
+    if (level() !== 'basic' && s.nextRole) {
+      const a = ARCH.find(x => x.k === s.nextRole);
+      L.push('### 次の段階へ進むために必要な役');
+      L.push(`${a ? a.n : s.nextRole}${val(s.nextWho) ? `（心当たり：${val(s.nextWho)}）` : ''}`);
+      L.push('');
+    }
+    if (level() === 'adv' && (val(s.free1) || val(s.free2) || val(s.free3))) {
+      L.push('### 一つの答えから書き継いだ言葉');
+      if (val(s.image)) L.push(`選んだ段階・人物：${val(s.image)}`);
+      if (val(s.free1)) L.push(`一回目：${val(s.free1)}`);
+      if (val(s.free2)) L.push(`二回目：${val(s.free2)}`);
+      if (val(s.free3)) L.push(`三回目：${val(s.free3)}`);
+      L.push('');
+    }
+    if (level() === 'adv' && val(s.keyword)) {
+      L.push('### 自分でも思っていなかった言葉');
+      L.push(val(s.keyword));
+      L.push('');
+    }
+    if (val(s.remember)) {
+      L.push('### 何によって覚えられたいか（墓標に刻まれたい言葉）');
+      L.push(val(s.remember));
+    }
+    return L.join('\n').replace(/\n+$/, '');
+  }
+
+  // ---------- buttons ----------
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; clearTimeout(toast.t); toast.t = setTimeout(() => t.textContent = '', 4000); }
+
+  $('#copyBtn').addEventListener('click', async () => {
+    if (!val(state.journey) || !hasPos()) {
+      if (!confirm('一（旅）と二（現在地）の問いがまだ空いています。このままコピーしますか？')) return;
+    }
+    const text = $('#promptOut').value;
+    try { await navigator.clipboard.writeText(text); toast('コピーしました。AIの入力欄に貼りつけて送信してください。'); }
+    catch (e) {
+      const ta = $('#promptOut'); ta.focus(); ta.select();
+      try { document.execCommand('copy'); toast('コピーしました。AIの入力欄に貼りつけて送信してください。'); }
+      catch (e2) { toast('自動でコピーできませんでした。上の欄を長押し（または全選択）してコピーしてください。'); }
+    }
+  });
+  $('#printBtn').addEventListener('click', () => window.print());
+
+  $('#exportBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    const d = new Date();
+    a.href = URL.createObjectURL(blob);
+    a.download = `物語ワークシート_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('#importBtn').addEventListener('click', () => $('#importFile').click());
+  $('#importFile').addEventListener('change', e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => {
+      try { const o = JSON.parse(t); if (typeof o !== 'object' || !o) throw 0; localStorage.setItem(KEY, JSON.stringify(o)); location.reload(); }
+      catch (err) { alert('読み込めませんでした。このシートで保存したファイルを選んでください。'); }
+    });
+  });
+  $('#resetBtn').addEventListener('click', () => {
+    if (confirm('答えをすべて消します。よろしいですか？（元に戻せません）')) { localStorage.removeItem(KEY); location.reload(); }
+  });
+
+  if (!state.remake) $('[data-k=remake]').value = remakeKey();
+  showStory(state.story || 'sw');
+  renderStageQs();
+  render();
+  requestAnimationFrame(growAll);
+  window.addEventListener('resize', () => requestAnimationFrame(growAll));
+})();
+</script>
+</body>
+</html>
